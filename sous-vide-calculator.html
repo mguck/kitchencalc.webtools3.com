@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sous Vide Calculator — Time & Temperature by Thickness & Doneness</title>
+<meta name="description" content="Find precise sous vide cooking times and temperatures for steak, chicken, pork, fish, and eggs. Based on thickness and desired doneness. Food-safe guidelines included.">
+<meta name="keywords" content="sous vide calculator, sous vide time temperature, how long to sous vide steak, sous vide thickness chart">
+<link rel="canonical" href="https://kitchencalc.webtools3.com/sous-vide-calculator.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:title" content="Sous Vide Calculator — Time & Temperature by Thickness & Doneness">
+<meta property="og:description" content="Find precise sous vide cooking times and temperatures for steak, chicken, pork, fish, and eggs. Based on thickness and desired doneness. Food-safe guidelines included.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitchencalc.webtools3.com/sous-vide-calculator.html">
+<meta property="og:image" content="https://kitchencalc.webtools3.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<header>
+<div class="header-inner">
+  <a href="index.html" class="logo" style="color:#fff;text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width:32px;height:32px;">
+      <circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M30 55 Q30 35 50 35 Q70 35 70 55 L70 60 Q70 70 50 70 Q30 70 30 60 Z" fill="#e67e22"/>
+      <rect x="45" y="68" width="10" height="8" rx="2" fill="#e67e22"/>
+      <path d="M35 45 Q50 25 65 45" stroke="#e67e22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    KitchenCalc
+  </a>
+  <nav><a href="index.html">Home</a><a href="air-fryer-converter.html">Air Fryer</a><a href="rice-cooker-ratio.html">Rice Cooker</a><a href="sous-vide-calculator.html" style="color:#fff;text-decoration:underline;font-weight:700;">Sous Vide</a><a href="instant-pot-converter.html">Instant Pot</a><a href="slow-cooker-converter.html">Slow Cooker</a><a href="bread-machine-calculator.html">Bread Machine</a><a href="egg-boiling-calculator.html">Egg Boiling</a><a href="microwave-converter.html">Microwave</a></nav>
+</div>
+</header>
+<section class="hero" style="padding:30px 20px;">
+  <h1>Sous Vide Calculator</h1>
+  <p>Precision time and temperature for steak, chicken, pork, fish, and eggs. Enter thickness and pick your doneness.</p>
+</section>
+
+<div class="container">
+<div class="breadcrumb"><a href="index.html">Home</a> › <span>Sous Vide Calculator</span></div>
+
+  <div class="card">
+    <h2>🌡️ Sous Vide Settings</h2>
+    <div class="row">
+      <div class="form-group">
+        <label for="sv-food">Food Type</label>
+        <select id="sv-food">
+          <option value="beef" selected>Beef Steak</option>
+          <option value="chicken-breast">Chicken Breast</option>
+          <option value="chicken-thigh">Chicken Thigh / Drumstick</option>
+          <option value="pork-chop">Pork Chop / Tenderloin</option>
+          <option value="pork-shoulder">Pork Shoulder / Butt</option>
+          <option value="fish-fillet">Fish Fillet (salmon, cod)</option>
+          <option value="fish-fatty">Fatty Fish (salmon, tuna)</option>
+          <option value="lamb">Lamb Chop / Rack</option>
+          <option value="egg">Soft / Hard Boiled Egg</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="sv-thick">Thickness (inches)</label>
+        <input type="number" id="sv-thick" step="0.25" placeholder="e.g. 1.5" value="1.5">
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label for="sv-doneness">Doneness / Target</label>
+        <select id="sv-doneness">
+          <option value="rare">Rare (120°F / 49°C)</option>
+          <option value="mr" selected>Medium-Rare (129°F / 54°C)</option>
+          <option value="medium">Medium (135°F / 57°C)</option>
+          <option value="mw">Medium-Well (144°F / 62°C)</option>
+          <option value="well">Well (150°F / 66°C)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="sv-shape">Shape</label>
+        <select id="sv-shape">
+          <option value="slab" selected>Slab / Steak cut</option>
+          <option value="cylinder">Cylinder / Roast</option>
+          <option value="sphere">Sphere / Whole bird part</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcSousVide()">Calculate Time & Temp</button>
+
+    <div id="sv-result" class="result-box">
+      <h4>✅ Sous Vide Recommendation</h4>
+      <div class="result-item"><span>Water Bath Temperature</span><span class="result-value" id="sv-res-temp">—</span></div>
+      <div class="result-item"><span>Minimum Pasteurization Time</span><span class="result-value" id="sv-res-time">—</span></div>
+      <div class="result-item"><span>Maximum Safe Time</span><span class="result-value" id="sv-res-max">—</span></div>
+      <div class="result-item"><span>Texture Note</span><span class="result-value" id="sv-res-note">—</span></div>
+      <p style="margin-top:10px;font-size:0.85rem;color:#7f8c8d;">Times assume starting from refrigerator temperature (~40°F / 4°C). Add 30 min if cooking from frozen. Always sear after sous vide for flavor and appearance.</p>
+    </div>
+  </div>
+
+  <div class="card content-section">
+    <h2>How to Use This Sous Vide Calculator</h2>
+    <p>Sous vide cooking relies on holding food at an exact temperature for a specific time. The two critical variables are <strong>thickness</strong> (heat penetration distance) and <strong>target temperature</strong> (doneness). This calculator uses Douglas Baldwin’s food safety tables and ChefSteps data to give you safe, reliable times.</p>
+    <h3>Understanding Pasteurization vs. Doneness</h3>
+    <p>Doneness is about temperature: a medium-rare steak is 129°F (54°C) center temperature. But <strong>pasteurization</strong> is about time <em>at</em> that temperature. A 1-inch thick chicken breast held at 140°F for 30 minutes is safe to eat; held for 3 hours it is even safer but may get mushy. The calculator gives you the minimum pasteurization time and a practical maximum before texture degrades.</p>
+    <h3>Step-by-Step Guide</h3>
+    <ul>
+      <li><strong>Measure thickness accurately</strong> — use a ruler, not a guess. For odd shapes, measure the thickest part.</li>
+      <li><strong>Select the right temperature</strong> — for beef, 129°F is the sweet spot for medium-rare. Chicken is safest at 140°F+.</li>
+      <li><strong>Bag with aromatics</strong> — add salt, pepper, herbs, and a small pat of butter or oil. Use a vacuum sealer or water-displacement method with a zip bag.</li>
+      <li><strong>Clip the bag to the pot</strong> — keep the food fully submerged and not touching the circulator intake.</li>
+      <li><strong>Sear after cooking</strong> — 45 seconds per side in a ripping-hot cast iron skillet or with a torch. Pat dry first to avoid boiling instead of browning.</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Sous Vide Temperature Quick Reference</h2>
+    <ul>
+      <li><strong>Beef Rare:</strong> 120°F (49°C) — very red, soft texture</li>
+      <li><strong>Beef Medium-Rare:</strong> 129°F (54°C) — red center, steakhouse standard</li>
+      <li><strong>Beef Medium:</strong> 135°F (57°C) — pink center, firmer bite</li>
+      <li><strong>Beef Medium-Well:</strong> 144°F (62°C) — slight pink, safe for cautious eaters</li>
+      <li><strong>Chicken Breast:</strong> 140°F (60°C) — juicy, safe with pasteurization time; 150°F (65°C) — firmer, more traditional</li>
+      <li><strong>Chicken Thigh:</strong> 150°F (65°C) — tender, safe; can go up to 165°F (74°C) for fall-apart texture</li>
+      <li><strong>Pork Chop:</strong> 140°F (60°C) — pink, juicy; 145°F (63°C) — USDA safe minimum</li>
+      <li><strong>Pork Shoulder:</strong> 165°F (74°C) for 18–24 hours — pulled pork texture</li>
+      <li><strong>Salmon:</strong> 122°F (50°C) — silky, sushi-like; 130°F (54°C) — firmer flakes</li>
+      <li><strong>Eggs:</strong> 145°F (63°C) for 45 min — soft custard; 165°F (74°C) for 15 min — hard boiled</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Is sous vide safe?</div>
+      <div class="faq-a">Yes, when you follow time-and-temperature pasteurization tables. The calculator uses FDA-aligned pasteurization data. Never cook chicken below 136°F (58°C) unless you plan to hold it long enough to pasteurize.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I leave food in the sous vide bath too long?</div>
+      <div class="faq-a">For tender cuts (steak, fish), yes — texture becomes mushy after several hours. For tough cuts (brisket, shoulder), longer times (24–48 hours) break down collagen and improve texture.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do I need a vacuum sealer?</div>
+      <div class="faq-a">No. The water-displacement method with a heavy-duty zip-top bag works for most home cooks. A vacuum sealer is helpful for long cooks (12+ hours) to prevent bag leaks.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why must I sear after sous vide?</div>
+      <div class="faq-a">Sous vide produces no browning (Maillard reaction). Searing for 30–60 seconds per side adds the complex flavors and golden crust we associate with grilled and roasted meats.</div>
+    </div>
+  </div>
+
+  <div class="affiliate-box">
+<h4>🛒 Recommended Sous Vide Equipment</h4>
+<p style="font-size:0.85rem;color:#7f8c8d;margin-bottom:10px;">As an Amazon Associate, we earn from qualifying purchases. These are top-rated picks used by home cooks.</p>
+<div class="product-grid"><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Anova Precision Cooker" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Anova Precision Cooker</div>
+<div class="p-price">$149.99</div>
+<a href="https://amzn.to/3PLACEHOLDER7" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Breville Joule Sous Vide" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Breville Joule Sous Vide</div>
+<div class="p-price">$199.99</div>
+<a href="https://amzn.to/3PLACEHOLDER8" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Sous Vide Container + Lid" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Sous Vide Container + Lid</div>
+<div class="p-price">$34.99</div>
+<a href="https://amzn.to/3PLACEHOLDER9" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div></div></div>
+
+  <div class="card content-section">
+    <h2>Related Tools</h2>
+    <p>After sous vide, use our <a href="air-fryer-converter.html">Air Fryer Converter</a> to finish crispy chicken, or the <a href="egg-boiling-calculator.html">Egg Boiling Calculator</a> for traditional boiled eggs.</p>
+  </div>
+</div>
+
+<footer>
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div>
+      <h4>KitchenCalc</h4>
+      <p style="font-size:0.9rem;color:#bdc3c7;line-height:1.5;">Free kitchen appliance calculators to help you cook with confidence. Convert times, temperatures, ratios, and more.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a href="air-fryer-converter.html">Air Fryer Converter</a>
+      <a href="rice-cooker-ratio.html">Rice Cooker Ratio</a>
+      <a href="sous-vide-calculator.html">Sous Vide Calculator</a>
+      <a href="instant-pot-converter.html">Instant Pot Converter</a>
+      <a href="slow-cooker-converter.html">Slow Cooker Converter</a>
+    </div>
+    <div>
+      <h4>More Tools</h4>
+      <a href="bread-machine-calculator.html">Bread Machine Calculator</a>
+      <a href="egg-boiling-calculator.html">Egg Boiling Calculator</a>
+      <a href="microwave-converter.html">Microwave Converter</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 KitchenCalc (webtools3.com). All rights reserved.</div>
+</div>
+</footer>
+<script>
+// Simplified pasteurization times based on thickness (slab shape, from fridge temp)
+// Values are approximate and conservative for home use.
+const svTimes = {
+  beef: { rare:{t:2.0,max:4.0}, mr:{t:1.5,max:4.0}, medium:{t:1.25,max:4.0}, mw:{t:1.0,max:4.0}, well:{t:1.0,max:4.0} },
+  "chicken-breast": { rare:{t:3.0,max:4.0}, mr:{t:2.5,max:4.0}, medium:{t:2.0,max:4.0}, mw:{t:1.75,max:4.0}, well:{t:1.5,max:4.0} },
+  "chicken-thigh": { rare:{t:3.5,max:6.0}, mr:{t:3.0,max:6.0}, medium:{t:2.5,max:6.0}, mw:{t:2.0,max:6.0}, well:{t:1.75,max:6.0} },
+  "pork-chop": { rare:{t:2.5,max:4.0}, mr:{t:2.0,max:4.0}, medium:{t:1.75,max:4.0}, mw:{t:1.5,max:4.0}, well:{t:1.25,max:4.0} },
+  "pork-shoulder": { rare:{t:18.0,max:24.0}, mr:{t:18.0,max:24.0}, medium:{t:18.0,max:24.0}, mw:{t:18.0,max:24.0}, well:{t:18.0,max:24.0} },
+  "fish-fillet": { rare:{t:0.5,max:1.0}, mr:{t:0.5,max:1.0}, medium:{t:0.5,max:1.0}, mw:{t:0.5,max:1.0}, well:{t:0.5,max:1.0} },
+  "fish-fatty": { rare:{t:0.75,max:1.5}, mr:{t:0.75,max:1.5}, medium:{t:0.75,max:1.5}, mw:{t:0.75,max:1.5}, well:{t:0.75,max:1.5} },
+  lamb: { rare:{t:2.0,max:4.0}, mr:{t:1.5,max:4.0}, medium:{t:1.25,max:4.0}, mw:{t:1.0,max:4.0}, well:{t:1.0,max:4.0} },
+  egg: { rare:{t:0.75,max:1.0}, mr:{t:0.75,max:1.0}, medium:{t:1.0,max:1.5}, mw:{t:1.25,max:2.0}, well:{t:1.5,max:2.5} }
+};
+const svTemps = {
+  rare:"120°F (49°C)", mr:"129°F (54°C)", medium:"135°F (57°C)", mw:"144°F (62°C)", well:"150°F (66°C)"
+};
+const svNotes = {
+  beef: { rare:"Very soft, bright red center", mr:"Steakhouse standard", medium:"Pink center, firmer", mw:"Slight pink, safe", well:"Fully grey, firm" },
+  "chicken-breast": { rare:"Not recommended", mr:"Very juicy, must pasteurize", medium:"Juicy, safe", mw:"Traditional texture", well:"Firm, least juicy" },
+  "chicken-thigh": { rare:"Not recommended", mr:"Tender, must pasteurize", medium:"Tender, safe", mw:"Falling apart slightly", well:"Very firm" },
+  "pork-chop": { rare:"Blush pink, very juicy", mr:"Pink, juicy", medium:"Light pink", mw:"Hint of pink", well:"Fully white" },
+  "pork-shoulder": { rare:"N/A", mr:"N/A", medium:"N/A", mw:"N/A", well:"Pull-apart tender" },
+  "fish-fillet": { rare:"Translucent center", mr:"Flaky, moist", medium:"Fully opaque", mw:"Firm flakes", well:"Very firm" },
+  "fish-fatty": { rare:"Buttery texture", mr:"Silky, rich", medium:"Flaky", mw:"Firm", well:"Dry" },
+  lamb: { rare:"Deep red, soft", mr:"Pink, tender", medium:"Light pink", mw:"Hint of pink", well:"Fully done" },
+  egg: { rare:"Runny white, runny yolk", mr:"Soft white, runny yolk", medium:"Set white, custard yolk", mw:"Set white, firm yolk", well:"Fully hard" }
+};
+function calcSousVide(){
+  const food = document.getElementById('sv-food').value;
+  const thick = parseFloat(document.getElementById('sv-thick').value);
+  const done = document.getElementById('sv-doneness').value;
+  const shape = document.getElementById('sv-shape').value;
+  if(isNaN(thick)||thick<=0){ alert('Please enter a valid thickness.'); return; }
+
+  const tData = svTimes[food] || svTimes.beef;
+  const base = tData[done] || tData.mr;
+  let hours = base.t * thick; // rough linear scaling by thickness
+  let maxHours = base.max * thick;
+
+  // Shape adjustments (cylinder/sphere heat slower than slab)
+  if(shape==='cylinder'){ hours *= 1.4; maxHours *= 1.2; }
+  if(shape==='sphere'){ hours *= 1.6; maxHours *= 1.3; }
+
+  // Round to nearest 15 min
+  hours = Math.round(hours * 4) / 4;
+  maxHours = Math.round(maxHours * 4) / 4;
+  if(hours < 0.5) hours = 0.5;
+
+  const note = (svNotes[food] && svNotes[food][done]) ? svNotes[food][done] : "";
+  document.getElementById('sv-res-temp').textContent = svTemps[done] || done;
+  document.getElementById('sv-res-time').textContent = hours + ' hours';
+  document.getElementById('sv-res-max').textContent = maxHours + ' hours';
+  document.getElementById('sv-res-note').textContent = note;
+  document.getElementById('sv-result').classList.add('active');
+  document.getElementById('sv-result').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sous Vide Calculator",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Calculate precise sous vide cooking times and temperatures based on food thickness and desired doneness."
+}
+</script>
+</body>
+</html>

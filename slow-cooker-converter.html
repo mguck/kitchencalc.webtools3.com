@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slow Cooker Converter — Oven & Stovetop to Crock-Pot Times</title>
+<meta name="description" content="Convert oven baking, roasting, and stovetop simmering times to slow cooker Low and High settings. Includes meat, soup, casserole, and vegetable conversions.">
+<meta name="keywords" content="slow cooker converter, crock pot conversion, oven to slow cooker, slow cooker time calculator">
+<link rel="canonical" href="https://kitchencalc.webtools3.com/slow-cooker-converter.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:title" content="Slow Cooker Converter — Oven & Stovetop to Crock-Pot Times">
+<meta property="og:description" content="Convert oven baking, roasting, and stovetop simmering times to slow cooker Low and High settings. Includes meat, soup, casserole, and vegetable conversions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitchencalc.webtools3.com/slow-cooker-converter.html">
+<meta property="og:image" content="https://kitchencalc.webtools3.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<header>
+<div class="header-inner">
+  <a href="index.html" class="logo" style="color:#fff;text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width:32px;height:32px;">
+      <circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M30 55 Q30 35 50 35 Q70 35 70 55 L70 60 Q70 70 50 70 Q30 70 30 60 Z" fill="#e67e22"/>
+      <rect x="45" y="68" width="10" height="8" rx="2" fill="#e67e22"/>
+      <path d="M35 45 Q50 25 65 45" stroke="#e67e22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    KitchenCalc
+  </a>
+  <nav><a href="index.html">Home</a><a href="air-fryer-converter.html">Air Fryer</a><a href="rice-cooker-ratio.html">Rice Cooker</a><a href="sous-vide-calculator.html">Sous Vide</a><a href="instant-pot-converter.html">Instant Pot</a><a href="slow-cooker-converter.html" style="color:#fff;text-decoration:underline;font-weight:700;">Slow Cooker</a><a href="bread-machine-calculator.html">Bread Machine</a><a href="egg-boiling-calculator.html">Egg Boiling</a><a href="microwave-converter.html">Microwave</a></nav>
+</div>
+</header>
+<section class="hero" style="padding:30px 20px;">
+  <h1>Slow Cooker Converter</h1>
+  <p>Turn any oven or stovetop recipe into a set-it-and-forget-it slow cooker meal.</p>
+</section>
+
+<div class="container">
+<div class="breadcrumb"><a href="index.html">Home</a> › <span>Slow Cooker Converter</span></div>
+
+  <div class="card">
+    <h2>🥘 Convert to Slow Cooker</h2>
+    <div class="row">
+      <div class="form-group">
+        <label for="sc-oven-time">Original Oven / Stovetop Time (minutes)</label>
+        <input type="number" id="sc-oven-time" placeholder="e.g. 120" value="120">
+      </div>
+      <div class="form-group">
+        <label for="sc-oven-temp">Original Oven Temperature (°F)</label>
+        <input type="number" id="sc-oven-temp" placeholder="e.g. 350" value="350">
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label for="sc-food">Food Type</label>
+        <select id="sc-food">
+          <option value="meat" selected>Meat (roast, stew, ribs)</option>
+          <option value="soup">Soup / Chili / Broth</option>
+          <option value="casserole">Casserole / Pasta Bake</option>
+          <option value="veg">Vegetables Only</option>
+          <option value="dessert">Dessert / Pudding</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="sc-setting">Slow Cooker Setting</label>
+        <select id="sc-setting">
+          <option value="low" selected>Low (8–10 hr cycle)</option>
+          <option value="high">High (4–6 hr cycle)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcSlowCooker()">Calculate Slow Cooker Time</button>
+
+    <div id="sc-result" class="result-box">
+      <h4>✅ Slow Cooker Recommendation</h4>
+      <div class="result-item"><span>Slow Cooker Time</span><span class="result-value" id="sc-res-time">—</span></div>
+      <div class="result-item"><span>Setting</span><span class="result-value" id="sc-res-setting">—</span></div>
+      <div class="result-item"><span>Liquid Adjustment</span><span class="result-value" id="sc-res-liquid">—</span></div>
+      <div class="result-item"><span>Safe Internal Temp</span><span class="result-value" id="sc-res-temp">—</span></div>
+      <p style="margin-top:10px;font-size:0.85rem;color:#7f8c8d;">Slow cookers retain moisture, so reduce added liquid by 1/3 compared to oven recipes. Root vegetables go on the bottom; meat sits on top for even cooking.</p>
+    </div>
+  </div>
+
+  <div class="card content-section">
+    <h2>How to Use This Slow Cooker Converter</h2>
+    <p>Slow cookers operate at roughly <strong>200°F on Low</strong> and <strong>300°F on High</strong>. Because the lid traps all moisture, food braises rather than roasts. This means you need less liquid than an oven recipe, and lean cuts can become mushy if overcooked.</p>
+    <h3>General Conversion Rules</h3>
+    <ul>
+      <li><strong>Oven to Low:</strong> Multiply oven time by 8–10. A 1-hour oven recipe becomes 8–10 hours on Low.</li>
+      <li><strong>Oven to High:</strong> Multiply oven time by 4–5. A 1-hour oven recipe becomes 4–5 hours on High.</li>
+      <li><strong>Stovetop simmer to Low:</strong> Multiply simmer time by 6–8.</li>
+      <li><strong>Stovetop simmer to High:</strong> Multiply simmer time by 3–4.</li>
+    </ul>
+    <h3>Pro Tips for Slow Cooker Success</h3>
+    <ul>
+      <li><strong>Brown meat first.</strong> Searing in a skillet before adding to the slow cooker adds depth of flavor that cannot be replicated by slow cooking alone.</li>
+      <li><strong>Layer wisely.</strong> Dense root vegetables (potatoes, carrots) go on the bottom where it is hottest. Meat sits on top. Delicate vegetables (peas, spinach) are added in the last 30 minutes.</li>
+      <li><strong>Reduce liquid.</strong> Because there is no evaporation, use 1/2 to 2/3 of the liquid called for in an oven recipe. Too much liquid makes sauces watery.</li>
+      <li><strong>Do not peek.</strong> Every time you lift the lid, heat escapes and you add 15–20 minutes to the total time.</li>
+      <li><strong>Use a meat thermometer.</strong> Even on Low, large roasts can reach safe temperatures in 6–7 hours. Check early to avoid overcooking.</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Slow Cooker Time Chart</h2>
+    <ul>
+      <li><strong>Beef Chuck Roast (3 lbs):</strong> Low 8–10 hr, High 4–5 hr</li>
+      <li><strong>Beef Stew (1-inch cubes):</strong> Low 7–8 hr, High 3.5–4 hr</li>
+      <li><strong>Pork Shoulder (3–4 lbs):</strong> Low 10–12 hr, High 5–6 hr</li>
+      <li><strong>Chicken Breast (boneless):</strong> Low 3–4 hr, High 1.5–2.5 hr</li>
+      <li><strong>Chicken Thighs (bone-in):</strong> Low 4–5 hr, High 2.5–3 hr</li>
+      <li><strong>Dry Beans (unsoaked):</strong> Low 8–10 hr, High 4–5 hr</li>
+      <li><strong>Soup / Chili:</strong> Low 6–8 hr, High 3–4 hr</li>
+      <li><strong>Vegetable Medley:</strong> Low 4–5 hr, High 2–2.5 hr</li>
+      <li><strong>Potatoes (whole, medium):</strong> Low 6–7 hr, High 3–3.5 hr</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Can I put frozen meat in a slow cooker?</div>
+      <div class="faq-a">Food safety experts recommend thawing meat first. Frozen meat spends too long in the "danger zone" (40–140°F) before reaching safe temperatures. If you must use frozen meat, cook on High and verify the center reaches 165°F.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why is my slow cooker food watery?</div>
+      <div class="faq-a">You added too much liquid. Slow cookers trap 100% of steam. Reduce liquid by 1/3 to 1/2 compared to oven recipes. You can thicken at the end with a cornstarch slurry or by removing the lid for the last 30 minutes on High.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is it safe to leave a slow cooker on while at work?</div>
+      <div class="faq-a">Yes. Modern slow cookers are designed for unattended cooking. Ensure the pot is on a heat-safe surface, away from walls, and filled at least 1/3 full to prevent overheating.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I convert a slow cooker recipe to oven?</div>
+      <div class="faq-a">Reverse the math: divide slow cooker time by 8–10 for oven at 325°F. Add extra liquid because the oven will evaporate moisture.</div>
+    </div>
+  </div>
+
+  <div class="affiliate-box">
+<h4>🛒 Recommended Slow Cookers</h4>
+<p style="font-size:0.85rem;color:#7f8c8d;margin-bottom:10px;">As an Amazon Associate, we earn from qualifying purchases. These are top-rated picks used by home cooks.</p>
+<div class="product-grid"><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Crock-Pot 7-Quart Manual" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Crock-Pot 7-Quart Manual</div>
+<div class="p-price">$49.99</div>
+<a href="https://amzn.to/3PLACEHOLDER13" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Hamilton Beach Programmable" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Hamilton Beach Programmable</div>
+<div class="p-price">$59.99</div>
+<a href="https://amzn.to/3PLACEHOLDER14" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Ninja Foodi PossibleCooker" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Ninja Foodi PossibleCooker</div>
+<div class="p-price">$129.99</div>
+<a href="https://amzn.to/3PLACEHOLDER15" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div></div></div>
+
+  <div class="card content-section">
+    <h2>Related Tools</h2>
+    <p>Also try the <a href="instant-pot-converter.html">Instant Pot Converter</a> for faster pressure-cooked versions of the same recipes.</p>
+  </div>
+</div>
+
+<footer>
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div>
+      <h4>KitchenCalc</h4>
+      <p style="font-size:0.9rem;color:#bdc3c7;line-height:1.5;">Free kitchen appliance calculators to help you cook with confidence. Convert times, temperatures, ratios, and more.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a href="air-fryer-converter.html">Air Fryer Converter</a>
+      <a href="rice-cooker-ratio.html">Rice Cooker Ratio</a>
+      <a href="sous-vide-calculator.html">Sous Vide Calculator</a>
+      <a href="instant-pot-converter.html">Instant Pot Converter</a>
+      <a href="slow-cooker-converter.html">Slow Cooker Converter</a>
+    </div>
+    <div>
+      <h4>More Tools</h4>
+      <a href="bread-machine-calculator.html">Bread Machine Calculator</a>
+      <a href="egg-boiling-calculator.html">Egg Boiling Calculator</a>
+      <a href="microwave-converter.html">Microwave Converter</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 KitchenCalc (webtools3.com). All rights reserved.</div>
+</div>
+</footer>
+<script>
+function calcSlowCooker(){
+  const ovenTime = parseFloat(document.getElementById('sc-oven-time').value);
+  const ovenTemp = parseFloat(document.getElementById('sc-oven-temp').value);
+  const food = document.getElementById('sc-food').value;
+  const setting = document.getElementById('sc-setting').value;
+  if(isNaN(ovenTime)||ovenTime<=0){ alert('Please enter a valid original cooking time.'); return; }
+
+  let factor = setting==='low' ? 8.5 : 4.5;
+  // Adjust factor by food type
+  if(food==='meat') factor *= 1.0;
+  else if(food==='soup') factor *= 0.85;
+  else if(food==='casserole') factor *= 0.9;
+  else if(food==='veg') factor *= 0.7;
+  else if(food==='dessert') factor *= 0.8;
+
+  let hours = ovenTime / 60 * factor;
+  // Round to nearest 15 min
+  let h = Math.floor(hours);
+  let m = Math.round((hours - h) * 60 / 15) * 15;
+  if(m>=60){ h+=1; m=0; }
+  const timeStr = (h>0?h+' hr ':'') + (m>0?m+' min':'') + (h===0&&m===0?'15 min':'');
+
+  const tempMap = {meat:'145°F (pork/beef) or 165°F (poultry)', soup:'165°F simmer', casserole:'165°F center', veg:'Tender to fork', dessert:'Set / jiggly center'};
+  const liquidMap = {meat:'Reduce liquid by 1/3', soup:'Use same liquid', casserole:'Reduce liquid by 1/4', veg:'Add 2 tbsp liquid', dessert:'Follow recipe exactly'};
+
+  document.getElementById('sc-res-time').textContent = timeStr;
+  document.getElementById('sc-res-setting').textContent = setting==='low' ? 'Low (≈200°F)' : 'High (≈300°F)';
+  document.getElementById('sc-res-liquid').textContent = liquidMap[food] || 'Reduce liquid by 1/3';
+  document.getElementById('sc-res-temp').textContent = tempMap[food] || '165°F';
+  document.getElementById('sc-result').classList.add('active');
+  document.getElementById('sc-result').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Slow Cooker Converter",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Convert oven and stovetop cooking times to slow cooker Low and High settings."
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Fryer Converter — Oven to Air Fryer Time & Temp Calculator</title>
+<meta name="description" content="Convert oven baking and roasting times to air fryer settings. Lower temperature by 25°F and reduce cooking time by 20%. Free calculator with food-specific presets.">
+<meta name="keywords" content="air fryer converter, oven to air fryer conversion, air fryer calculator, air fryer time temperature">
+<link rel="canonical" href="https://kitchencalc.webtools3.com/air-fryer-converter.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:title" content="Air Fryer Converter — Oven to Air Fryer Time & Temp Calculator">
+<meta property="og:description" content="Convert oven baking and roasting times to air fryer settings. Lower temperature by 25°F and reduce cooking time by 20%. Free calculator with food-specific presets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitchencalc.webtools3.com/air-fryer-converter.html">
+<meta property="og:image" content="https://kitchencalc.webtools3.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<header>
+<div class="header-inner">
+  <a href="index.html" class="logo" style="color:#fff;text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width:32px;height:32px;">
+      <circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M30 55 Q30 35 50 35 Q70 35 70 55 L70 60 Q70 70 50 70 Q30 70 30 60 Z" fill="#e67e22"/>
+      <rect x="45" y="68" width="10" height="8" rx="2" fill="#e67e22"/>
+      <path d="M35 45 Q50 25 65 45" stroke="#e67e22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    KitchenCalc
+  </a>
+  <nav><a href="index.html">Home</a><a href="air-fryer-converter.html" style="color:#fff;text-decoration:underline;font-weight:700;">Air Fryer</a><a href="rice-cooker-ratio.html">Rice Cooker</a><a href="sous-vide-calculator.html">Sous Vide</a><a href="instant-pot-converter.html">Instant Pot</a><a href="slow-cooker-converter.html">Slow Cooker</a><a href="bread-machine-calculator.html">Bread Machine</a><a href="egg-boiling-calculator.html">Egg Boiling</a><a href="microwave-converter.html">Microwave</a></nav>
+</div>
+</header>
+<section class="hero" style="padding:30px 20px;">
+  <h1>Air Fryer Converter</h1>
+  <p>Convert any oven recipe to air fryer time and temperature in seconds.</p>
+</section>
+
+<div class="container">
+<div class="breadcrumb"><a href="index.html">Home</a> › <span>Air Fryer Converter</span></div>
+
+  <div class="card">
+    <h2>🔥 Convert Oven to Air Fryer</h2>
+    <div class="row">
+      <div class="form-group">
+        <label for="af-oven-temp">Oven Temperature</label>
+        <input type="number" id="af-oven-temp" placeholder="e.g. 400" value="400">
+      </div>
+      <div class="form-group">
+        <label for="af-oven-time">Oven Time (minutes)</label>
+        <input type="number" id="af-oven-time" placeholder="e.g. 25" value="25">
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label for="af-unit">Temperature Unit</label>
+        <select id="af-unit">
+          <option value="F" selected>°F (Fahrenheit)</option>
+          <option value="C">°C (Celsius)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="af-food">Food Type (optional preset)</label>
+        <select id="af-food">
+          <option value="general" selected>General / Mixed</option>
+          <option value="chicken">Chicken (breast, thighs, wings)</option>
+          <option value="beef">Beef (steak, roast)</option>
+          <option value="pork">Pork (chops, tenderloin)</option>
+          <option value="fish">Fish & Seafood</option>
+          <option value="veg">Vegetables</option>
+          <option value="frozen">Frozen Foods (fries, nuggets)</option>
+          <option value="bake">Baking (muffins, small cakes)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcAirFryer()">Calculate Air Fryer Settings</button>
+
+    <div id="af-result" class="result-box">
+      <h4>✅ Recommended Air Fryer Settings</h4>
+      <div class="result-item"><span>Temperature</span><span class="result-value" id="af-res-temp">—</span></div>
+      <div class="result-item"><span>Cooking Time</span><span class="result-value" id="af-res-time">—</span></div>
+      <div class="result-item"><span>Shaking / Flipping</span><span class="result-value" id="af-res-shake">—</span></div>
+      <div class="result-item"><span>Preheating</span><span class="result-value" id="af-res-pre">—</span></div>
+      <p style="margin-top:10px;font-size:0.85rem;color:#7f8c8d;">Always use a meat thermometer to verify doneness. Internal temps: poultry 165°F, beef/pork 145°F, fish 145°F.</p>
+    </div>
+  </div>
+
+  <div class="card content-section">
+    <h2>How to Use This Air Fryer Converter</h2>
+    <p>Air fryers cook by circulating hot air at high speed, which cooks food faster than conventional ovens. The general rule is to <strong>reduce the temperature by 25°F (or 15°C)</strong> and <strong>reduce the cooking time by about 20%</strong>. However, different foods behave differently — thin vegetables cook much faster than a thick pork roast.</p>
+    <h3>Step-by-Step Guide</h3>
+    <ul>
+      <li><strong>Enter your oven recipe details</strong> — input the original temperature and time from your recipe card.</li>
+      <li><strong>Select the food type</strong> — this applies fine-tuned adjustments. For example, frozen foods often need a lower temp to avoid burning the outside before the center is hot.</li>
+      <li><strong>Read the results</strong> — the calculator gives you the adjusted temperature, time, and whether you should shake the basket halfway through.</li>
+      <li><strong>Check early</strong> — air fryers vary in power. Start checking your food 2–3 minutes before the suggested time.</li>
+    </ul>
+    <h3>Pro Tips for Air Frying Success</h3>
+    <ul>
+      <li><strong>Do not overcrowd the basket.</strong> Air needs room to circulate. Cook in batches if needed.</li>
+      <li><strong>Use a light oil spray.</strong> A thin coat of oil helps browning and crispiness. Avoid aerosol cans with propellants that can damage the basket coating.</li>
+      <li><strong>Flip or shake halfway.</strong> This ensures even cooking on all sides.</li>
+      <li><strong>Preheat when baking.</strong> If you are making small cakes, muffins, or pastries, preheating for 3–5 minutes improves rise and texture.</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Do I always reduce air fryer temperature by 25°F?</div>
+      <div class="faq-a">For most foods, yes. But for frozen processed foods (fries, nuggets), some manufacturers recommend the same temperature as the oven but shorter time to prevent burning the breadcrumb coating.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why is my air fryer food burning on the outside but raw inside?</div>
+      <div class="faq-a">This usually means the temperature is too high or the pieces are too large. Lower the temperature by 10–20°F and extend the time. Always arrange food in a single layer.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I convert air fryer recipes back to oven?</div>
+      <div class="faq-a">Reverse the math: increase temperature by 25°F and multiply time by 1.25. Add 5 minutes for oven preheating.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do I need to preheat my air fryer?</div>
+      <div class="faq-a">Most recipes do not require preheating for meats and vegetables. Preheating is recommended for baked goods and very thin foods that cook quickly.</div>
+    </div>
+  </div>
+
+  <div class="affiliate-box">
+<h4>🛒 Recommended Air Fryers</h4>
+<p style="font-size:0.85rem;color:#7f8c8d;margin-bottom:10px;">As an Amazon Associate, we earn from qualifying purchases. These are top-rated picks used by home cooks.</p>
+<div class="product-grid"><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/71+1w1X9qyL._AC_SL1500_.jpg" alt="Ninja AF101 Air Fryer" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Ninja AF101 Air Fryer</div>
+<div class="p-price">$89.99</div>
+<a href="https://amzn.to/3PLACEHOLDER1" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/71+8u6X0YvL._AC_SL1500_.jpg" alt="COSORI Pro II" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">COSORI Pro II</div>
+<div class="p-price">$99.99</div>
+<a href="https://amzn.to/3PLACEHOLDER2" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/71+K7J5q6FL._AC_SL1500_.jpg" alt="Instant Vortex Plus" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Instant Vortex Plus</div>
+<div class="p-price">$129.99</div>
+<a href="https://amzn.to/3PLACEHOLDER3" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div></div></div>
+
+  <div class="card content-section">
+    <h2>Related Tools</h2>
+    <p>Try our <a href="instant-pot-converter.html">Instant Pot Converter</a> for pressure cooking times, or the <a href="microwave-converter.html">Microwave Converter</a> if you are reheating leftovers.</p>
+  </div>
+</div>
+
+<footer>
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div>
+      <h4>KitchenCalc</h4>
+      <p style="font-size:0.9rem;color:#bdc3c7;line-height:1.5;">Free kitchen appliance calculators to help you cook with confidence. Convert times, temperatures, ratios, and more.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a href="air-fryer-converter.html">Air Fryer Converter</a>
+      <a href="rice-cooker-ratio.html">Rice Cooker Ratio</a>
+      <a href="sous-vide-calculator.html">Sous Vide Calculator</a>
+      <a href="instant-pot-converter.html">Instant Pot Converter</a>
+      <a href="slow-cooker-converter.html">Slow Cooker Converter</a>
+    </div>
+    <div>
+      <h4>More Tools</h4>
+      <a href="bread-machine-calculator.html">Bread Machine Calculator</a>
+      <a href="egg-boiling-calculator.html">Egg Boiling Calculator</a>
+      <a href="microwave-converter.html">Microwave Converter</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 KitchenCalc (webtools3.com). All rights reserved.</div>
+</div>
+</footer>
+<script>
+function calcAirFryer(){
+  const temp = parseFloat(document.getElementById('af-oven-temp').value);
+  const time = parseFloat(document.getElementById('af-oven-time').value);
+  const unit = document.getElementById('af-unit').value;
+  const food = document.getElementById('af-food').value;
+  if(isNaN(temp)||isNaN(time)||temp<=0||time<=0){ alert('Please enter valid temperature and time.'); return; }
+
+  let newTemp = temp;
+  let newTime = time;
+  let shake = 'Shake basket halfway';
+  let preheat = 'Not required';
+
+  // Base conversion
+  if(unit==='F'){ newTemp = temp - 25; } else { newTemp = temp - 15; }
+  newTime = Math.round(time * 0.80);
+  if(newTime < 1) newTime = 1;
+
+  // Food-specific fine tuning
+  if(food==='frozen'){ newTemp -= 10; shake='Shake every 5 min'; preheat='Optional'; }
+  else if(food==='bake'){ newTemp -= 20; newTime = Math.round(time*0.75); preheat='Preheat 3 min'; shake='Do not shake'; }
+  else if(food==='fish'){ newTemp -= 15; newTime = Math.round(time*0.70); shake='Flip halfway gently'; }
+  else if(food==='veg'){ newTemp -= 20; newTime = Math.round(time*0.65); shake='Shake every 4 min'; }
+  else if(food==='beef'){ shake='Flip steak halfway'; preheat='Optional'; }
+  else if(food==='chicken'){ shake='Flip halfway'; preheat='Optional'; }
+  else if(food==='pork'){ shake='Flip halfway'; }
+
+  const tempStr = unit==='F' ? Math.round(newTemp)+'°F' : Math.round(newTemp)+'°C';
+  document.getElementById('af-res-temp').textContent = tempStr;
+  document.getElementById('af-res-time').textContent = newTime + ' minutes';
+  document.getElementById('af-res-shake').textContent = shake;
+  document.getElementById('af-res-pre').textContent = preheat;
+  document.getElementById('af-result').classList.add('active');
+  document.getElementById('af-result').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Air Fryer Converter",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Convert oven recipes to air fryer time and temperature with food-specific presets."
+}
+</script>
+</body>
+</html>

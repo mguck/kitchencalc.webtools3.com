@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egg Boiling Calculator — Perfect Soft, Medium & Hard Boiled Eggs</title>
+<meta name="description" content="Calculate exact boiling time for eggs based on starting temperature, altitude, and desired doneness. Works for soft, medium, and hard boiled eggs.">
+<meta name="keywords" content="egg boiling calculator, perfect boiled egg time, soft boiled egg timer, hard boiled egg time altitude">
+<link rel="canonical" href="https://kitchencalc.webtools3.com/egg-boiling-calculator.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:title" content="Egg Boiling Calculator — Perfect Soft, Medium & Hard Boiled Eggs">
+<meta property="og:description" content="Calculate exact boiling time for eggs based on starting temperature, altitude, and desired doneness. Works for soft, medium, and hard boiled eggs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitchencalc.webtools3.com/egg-boiling-calculator.html">
+<meta property="og:image" content="https://kitchencalc.webtools3.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<header>
+<div class="header-inner">
+  <a href="index.html" class="logo" style="color:#fff;text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width:32px;height:32px;">
+      <circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M30 55 Q30 35 50 35 Q70 35 70 55 L70 60 Q70 70 50 70 Q30 70 30 60 Z" fill="#e67e22"/>
+      <rect x="45" y="68" width="10" height="8" rx="2" fill="#e67e22"/>
+      <path d="M35 45 Q50 25 65 45" stroke="#e67e22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    KitchenCalc
+  </a>
+  <nav><a href="index.html">Home</a><a href="air-fryer-converter.html">Air Fryer</a><a href="rice-cooker-ratio.html">Rice Cooker</a><a href="sous-vide-calculator.html">Sous Vide</a><a href="instant-pot-converter.html">Instant Pot</a><a href="slow-cooker-converter.html">Slow Cooker</a><a href="bread-machine-calculator.html">Bread Machine</a><a href="egg-boiling-calculator.html" style="color:#fff;text-decoration:underline;font-weight:700;">Egg Boiling</a><a href="microwave-converter.html">Microwave</a></nav>
+</div>
+</header>
+<section class="hero" style="padding:30px 20px;">
+  <h1>Egg Boiling Calculator</h1>
+  <p>Never overcook or undercook an egg again. Adjusted for altitude and fridge temperature.</p>
+</section>
+
+<div class="container">
+<div class="breadcrumb"><a href="index.html">Home</a> › <span>Egg Boiling Calculator</span></div>
+
+  <div class="card">
+    <h2>🥚 Calculate Boiling Time</h2>
+    <div class="row">
+      <div class="form-group">
+        <label for="egg-start">Egg Starting Temperature</label>
+        <select id="egg-start">
+          <option value="fridge" selected>Refrigerated (38°F / 3°C)</option>
+          <option value="room">Room Temperature (70°F / 21°C)</option>
+          <option value="warm">Warm / Counter 2+ hr (75°F / 24°C)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="egg-size">Egg Size</label>
+        <select id="egg-size">
+          <option value="medium">Medium</option>
+          <option value="large" selected>Large</option>
+          <option value="xl">Extra Large / Jumbo</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label for="egg-altitude">Altitude (feet above sea level)</label>
+        <input type="number" id="egg-altitude" placeholder="e.g. 0" value="0">
+      </div>
+      <div class="form-group">
+        <label for="egg-doneness">Desired Doneness</label>
+        <select id="egg-doneness">
+          <option value="runny">Soft / Runny Yolk (white just set)</option>
+          <option value="jammy" selected>Jammy / Custard Yolk (ramen egg)</option>
+          <option value="medium">Medium Yolk (slightly firm center)</option>
+          <option value="hard">Hard Boiled (fully set yolk)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcEgg()">Calculate Boiling Time</button>
+
+    <div id="egg-result" class="result-box">
+      <h4>✅ Boiling Instructions</h4>
+      <div class="result-item"><span>Boiling Time</span><span class="result-value" id="egg-res-time">—</span></div>
+      <div class="result-item"><span>Water Temperature</span><span class="result-value" id="egg-res-water">—</span></div>
+      <div class="result-item"><span>Ice Bath Time</span><span class="result-value" id="egg-res-ice">—</span></div>
+      <div class="result-item"><span>Peelability</span><span class="result-value" id="egg-res-peel">—</span></div>
+      <p style="margin-top:10px;font-size:0.85rem;color:#7f8c8d;">Start timing when water returns to a full rolling boil after adding eggs. At high altitude, water boils at a lower temperature, so eggs need slightly more time.</p>
+    </div>
+  </div>
+
+  <div class="card content-section">
+    <h2>How to Use This Egg Boiling Calculator</h2>
+    <p>Boiling an egg seems simple, but three variables dramatically change the result: <strong>starting temperature</strong> (fridge-cold vs room temp), <strong>egg size</strong> (heat penetration distance), and <strong>altitude</strong> (boiling point of water). This calculator accounts for all three.</p>
+    <h3>The Science of Boiled Eggs</h3>
+    <p>Egg whites (albumen) begin to set at 144–158°F (62–70°C). Yolks begin to set at 149–158°F (65–70°C) and become fully firm around 170°F (77°C). The key to a perfect egg is controlling how much heat reaches the center over time.</p>
+    <h3>Step-by-Step for Perfect Eggs</h3>
+    <ul>
+      <li><strong>Use a needle or pin</strong> to prick the wide end of the egg. This releases air pocket pressure and reduces cracking.</li>
+      <li><strong>Bring water to a rolling boil first</strong> (for hard-boiled) or start cold (for soft-boiled, optional). This calculator assumes boiling-water start for consistent timing.</li>
+      <li><strong>Lower eggs gently</strong> with a spoon to prevent cracking from the drop.</li>
+      <li><strong>Start timing immediately</strong> when the water returns to a full boil.</li>
+      <li><strong>Shock in ice water</strong> for at least 5 minutes. This stops cooking, firms the white for easier peeling, and prevents the green sulfur ring around the yolk.</li>
+      <li><strong>Peel under running water</strong> — the water helps separate the membrane from the white.</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Egg Boiling Time Chart (Sea Level, Large Eggs)</h2>
+    <ul>
+      <li><strong>3 minutes:</strong> White barely set, yolk completely liquid</li>
+      <li><strong>4 minutes:</strong> White set, yolk very runny (classic soft-boiled)</li>
+      <li><strong>6 minutes:</strong> White firm, yolk jammy and custard-like (ramen egg)</li>
+      <li><strong>8 minutes:</strong> White firm, yolk mostly set with slight softness in center</li>
+      <li><strong>10 minutes:</strong> Yolk fully set, moist center</li>
+      <li><strong>12 minutes:</strong> Fully hard-boiled, yolk slightly chalky</li>
+      <li><strong>14+ minutes:</strong> Hard-boiled, risk of green ring forming</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Why do my hard-boiled eggs have a green ring around the yolk?</div>
+      <div class="faq-a">That is ferrous sulfide, caused by overcooking or not cooling quickly enough. It is harmless but unsightly. Use the calculator’s recommended time and shock in ice water immediately.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Are fresh eggs or older eggs easier to peel?</div>
+      <div class="faq-a">Older eggs (7–10 days old) are easier to peel because the pH of the white increases, loosening the membrane from the shell. Fresh eggs are delicious but notoriously hard to peel.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Does altitude really matter for boiling eggs?</div>
+      <div class="faq-a">Yes. At 5,000 ft, water boils at 203°F instead of 212°F. The lower temperature means heat penetrates slower, so you need about 10% more time. This calculator applies that adjustment automatically.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I make soft-boiled eggs in an Instant Pot?</div>
+      <div class="faq-a">Yes. Use the Egg Boiling Calculator for stovetop timing, or use the <a href="instant-pot-converter.html">Instant Pot Converter</a> for pressure-cooked eggs (typically 2–5 minutes on High Pressure + quick release).</div>
+    </div>
+  </div>
+
+  <div class="affiliate-box">
+<h4>🛒 Recommended Egg Cookers & Tools</h4>
+<p style="font-size:0.85rem;color:#7f8c8d;margin-bottom:10px;">As an Amazon Associate, we earn from qualifying purchases. These are top-rated picks used by home cooks.</p>
+<div class="product-grid"><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Dash Rapid Egg Cooker" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Dash Rapid Egg Cooker</div>
+<div class="p-price">$19.99</div>
+<a href="https://amzn.to/3PLACEHOLDER19" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="OXO Good Grips Egg Timer" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">OXO Good Grips Egg Timer</div>
+<div class="p-price">$6.99</div>
+<a href="https://amzn.to/3PLACEHOLDER20" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Instant Pot Duo (Egg Mode)" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Instant Pot Duo (Egg Mode)</div>
+<div class="p-price">$99.99</div>
+<a href="https://amzn.to/3PLACEHOLDER21" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div></div></div>
+
+  <div class="card content-section">
+    <h2>Related Tools</h2>
+    <p>Check out the <a href="sous-vide-calculator.html">Sous Vide Calculator</a> for the ultimate custard-style eggs at 145°F, or the <a href="microwave-converter.html">Microwave Converter</a> for quick reheating.</p>
+  </div>
+</div>
+
+<footer>
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div>
+      <h4>KitchenCalc</h4>
+      <p style="font-size:0.9rem;color:#bdc3c7;line-height:1.5;">Free kitchen appliance calculators to help you cook with confidence. Convert times, temperatures, ratios, and more.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a href="air-fryer-converter.html">Air Fryer Converter</a>
+      <a href="rice-cooker-ratio.html">Rice Cooker Ratio</a>
+      <a href="sous-vide-calculator.html">Sous Vide Calculator</a>
+      <a href="instant-pot-converter.html">Instant Pot Converter</a>
+      <a href="slow-cooker-converter.html">Slow Cooker Converter</a>
+    </div>
+    <div>
+      <h4>More Tools</h4>
+      <a href="bread-machine-calculator.html">Bread Machine Calculator</a>
+      <a href="egg-boiling-calculator.html">Egg Boiling Calculator</a>
+      <a href="microwave-converter.html">Microwave Converter</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 KitchenCalc (webtools3.com). All rights reserved.</div>
+</div>
+</footer>
+<script>
+function calcEgg(){
+  const start = document.getElementById('egg-start').value;
+  const size = document.getElementById('egg-size').value;
+  const alt = parseFloat(document.getElementById('egg-altitude').value)||0;
+  const done = document.getElementById('egg-doneness').value;
+
+  // Base times in minutes (large egg, room temp, sea level, boiling start)
+  const baseTimes = { runny:4, jammy:6, medium:8, hard:10 };
+  let minutes = baseTimes[done] || 8;
+
+  // Size adjustment
+  if(size==='medium') minutes -= 0.5;
+  if(size==='xl') minutes += 1.0;
+
+  // Starting temp adjustment
+  if(start==='fridge') minutes += 1.0;
+  if(start==='warm') minutes -= 0.5;
+
+  // Altitude adjustment: roughly +10% per 5000ft
+  minutes *= (1 + (alt / 5000) * 0.10);
+
+  // Round to nearest 0.5 min
+  minutes = Math.round(minutes * 2) / 2;
+
+  const boilTemp = Math.round(212 - (alt * 0.0018)); // rough boiling point drop
+  const peel = done==='hard' ? 'Excellent after ice bath' : (done==='jammy'?'Good after ice bath':'Fair; use older eggs');
+
+  document.getElementById('egg-res-time').textContent = minutes + ' minutes';
+  document.getElementById('egg-res-water').textContent = boilTemp + '°F (rolling boil)';
+  document.getElementById('egg-res-ice').textContent = '5–10 minutes';
+  document.getElementById('egg-res-peel').textContent = peel;
+  document.getElementById('egg-result').classList.add('active');
+  document.getElementById('egg-result').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Egg Boiling Calculator",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Calculate exact boiling times for soft, jammy, medium, and hard boiled eggs adjusted for altitude and starting temperature."
+}
+</script>
+</body>
+</html>

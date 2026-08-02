@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bread Machine Calculator — Recipe Scaling & Yeast Converter</title>
+<meta name="description" content="Scale bread recipes to your machine size (1 lb, 1.5 lb, 2 lb). Convert between active dry, instant, and fresh yeast. Free calculator for home bakers.">
+<meta name="keywords" content="bread machine calculator, bread machine recipe converter, yeast conversion, scale bread recipe">
+<link rel="canonical" href="https://kitchencalc.webtools3.com/bread-machine-calculator.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:title" content="Bread Machine Calculator — Recipe Scaling & Yeast Converter">
+<meta property="og:description" content="Scale bread recipes to your machine size (1 lb, 1.5 lb, 2 lb). Convert between active dry, instant, and fresh yeast. Free calculator for home bakers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitchencalc.webtools3.com/bread-machine-calculator.html">
+<meta property="og:image" content="https://kitchencalc.webtools3.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<header>
+<div class="header-inner">
+  <a href="index.html" class="logo" style="color:#fff;text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width:32px;height:32px;">
+      <circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M30 55 Q30 35 50 35 Q70 35 70 55 L70 60 Q70 70 50 70 Q30 70 30 60 Z" fill="#e67e22"/>
+      <rect x="45" y="68" width="10" height="8" rx="2" fill="#e67e22"/>
+      <path d="M35 45 Q50 25 65 45" stroke="#e67e22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    KitchenCalc
+  </a>
+  <nav><a href="index.html">Home</a><a href="air-fryer-converter.html">Air Fryer</a><a href="rice-cooker-ratio.html">Rice Cooker</a><a href="sous-vide-calculator.html">Sous Vide</a><a href="instant-pot-converter.html">Instant Pot</a><a href="slow-cooker-converter.html">Slow Cooker</a><a href="bread-machine-calculator.html" style="color:#fff;text-decoration:underline;font-weight:700;">Bread Machine</a><a href="egg-boiling-calculator.html">Egg Boiling</a><a href="microwave-converter.html">Microwave</a></nav>
+</div>
+</header>
+<section class="hero" style="padding:30px 20px;">
+  <h1>Bread Machine Calculator</h1>
+  <p>Scale any bread recipe to fit your machine and convert yeast types instantly.</p>
+</section>
+
+<div class="container">
+<div class="breadcrumb"><a href="index.html">Home</a> › <span>Bread Machine Calculator</span></div>
+
+  <div class="card">
+    <h2>🍞 Scale Recipe to Machine Size</h2>
+    <div class="row">
+      <div class="form-group">
+        <label for="bm-from">Original Recipe Size</label>
+        <select id="bm-from">
+          <option value="1">1 lb (450g) loaf</option>
+          <option value="1.5" selected>1.5 lb (680g) loaf</option>
+          <option value="2">2 lb (900g) loaf</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="bm-to">Your Machine Size</label>
+        <select id="bm-to">
+          <option value="1">1 lb (450g)</option>
+          <option value="1.5" selected>1.5 lb (680g)</option>
+          <option value="2">2 lb (900g)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label for="bm-flour">Flour in Original Recipe (grams or cups)</label>
+        <input type="number" id="bm-flour" placeholder="e.g. 360" value="360">
+      </div>
+      <div class="form-group">
+        <label for="bm-unit">Unit</label>
+        <select id="bm-unit">
+          <option value="g" selected>Grams (g)</option>
+          <option value="cup">US Cups</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcBreadScale()">Scale Recipe</button>
+
+    <div id="bm-result-scale" class="result-box">
+      <h4>✅ Scaled Ingredients</h4>
+      <div class="result-item"><span>Flour</span><span class="result-value" id="bm-res-flour">—</span></div>
+      <div class="result-item"><span>Water / Liquid</span><span class="result-value" id="bm-res-water">—</span></div>
+      <div class="result-item"><span>Yeast</span><span class="result-value" id="bm-res-yeast">—</span></div>
+      <div class="result-item"><span>Salt</span><span class="result-value" id="bm-res-salt">—</span></div>
+      <div class="result-item"><span>Sugar / Honey</span><span class="result-value" id="bm-res-sugar">—</span></div>
+      <div class="result-item"><span>Fat (butter/oil)</span><span class="result-value" id="bm-res-fat">—</span></div>
+      <p style="margin-top:10px;font-size:0.85rem;color:#7f8c8d;">All values are approximate. Bread baking depends on humidity, flour protein content, and machine cycle. Adjust liquid by 1–2 tbsp if dough looks too dry or wet during kneading.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧪 Yeast Type Converter</h2>
+    <div class="row">
+      <div class="form-group">
+        <label for="bm-yeast-amount">Amount</label>
+        <input type="number" id="bm-yeast-amount" placeholder="e.g. 7" value="7">
+      </div>
+      <div class="form-group">
+        <label for="bm-yeast-from">From</label>
+        <select id="bm-yeast-from">
+          <option value="active" selected>Active Dry (packets)</option>
+          <option value="instant">Instant / Rapid Rise</option>
+          <option value="fresh">Fresh / Cake Yeast</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcYeast()">Convert Yeast</button>
+
+    <div id="bm-result-yeast" class="result-box">
+      <h4>✅ Yeast Conversions</h4>
+      <div class="result-item"><span>Active Dry</span><span class="result-value" id="bm-y-active">—</span></div>
+      <div class="result-item"><span>Instant / Rapid Rise</span><span class="result-value" id="bm-y-instant">—</span></div>
+      <div class="result-item"><span>Fresh / Cake</span><span class="result-value" id="bm-y-fresh">—</span></div>
+      <p style="margin-top:10px;font-size:0.85rem;color:#7f8c8d;">1 packet active dry = 2.25 tsp = 7g. Instant yeast can be mixed directly with dry ingredients; active dry should be dissolved in warm liquid first (unless your machine has a preheat cycle).</p>
+    </div>
+  </div>
+
+  <div class="card content-section">
+    <h2>How to Use This Bread Machine Calculator</h2>
+    <p>Bread machines are sized by the maximum flour capacity they can knead and bake. A 1-lb machine handles about 2–2.5 cups of flour; a 2-lb machine handles 4–5 cups. If you overload the pan, the dough will rise over the edge and bake onto the heating element.</p>
+    <h3>Scaling Rules</h3>
+    <ul>
+      <li><strong>Linear scaling:</strong> If your machine is 1.5 lb and the recipe is for 2 lb, multiply every ingredient by 0.75.</li>
+      <li><strong>Yeast does not scale linearly.</strong> Very small loaves need proportionally more yeast because the machine cycle is fixed. This calculator adds a small yeast boost for 1-lb recipes.</li>
+      <li><strong>Liquid first, flour last.</strong> In bread machines, liquids go in the bottom, fats and sugars in the corners, salt on one side, yeast in a well in the flour on the other side. This prevents premature activation.</li>
+    </ul>
+    <h3>Yeast Substitution Guide</h3>
+    <ul>
+      <li><strong>Active Dry → Instant:</strong> Use 25% less instant yeast. No need to dissolve in water first.</li>
+      <li><strong>Instant → Active Dry:</strong> Use 25% more active dry yeast. Dissolve in warm water (105–110°F) for 5–10 minutes before adding.</li>
+      <li><strong>Fresh Yeast:</strong> Use 2× the weight of active dry yeast. Fresh yeast has a short shelf life (2–3 weeks refrigerated) and must be crumbled into liquid first.</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Can I use all-purpose flour instead of bread flour?</div>
+      <div class="faq-a">Yes, but bread flour has more protein (12–14%) which creates stronger gluten and a taller loaf. With all-purpose flour, your loaf may be slightly denser. You can add 1 tsp vital wheat gluten per cup of all-purpose flour to compensate.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why did my bread collapse?</div>
+      <div class="faq-a">Too much yeast, too much liquid, or too much sugar can cause over-rising followed by collapse. Use the calculator’s scaled amounts and measure flour by weight (grams) rather than cups for best consistency.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I make a 2-lb recipe in a 1-lb machine?</div>
+      <div class="faq-a">No. The dough will overflow the pan and potentially damage the machine. Always scale down to your machine’s rated capacity.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What cycle should I use?</div>
+      <div class="faq-a">Use "Basic/White" for most sandwich breads. "Whole Wheat" adds a longer rise for whole grain doughs. "French" creates a crispier crust with longer bake time. "Sweet" reduces browning for high-sugar recipes.</div>
+    </div>
+  </div>
+
+  <div class="affiliate-box">
+<h4>🛒 Recommended Bread Machines</h4>
+<p style="font-size:0.85rem;color:#7f8c8d;margin-bottom:10px;">As an Amazon Associate, we earn from qualifying purchases. These are top-rated picks used by home cooks.</p>
+<div class="product-grid"><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Zojirushi Home Bakery Virtuoso" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Zojirushi Home Bakery Virtuoso</div>
+<div class="p-price">$349.99</div>
+<a href="https://amzn.to/3PLACEHOLDER16" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Cuisinart CBK-110" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Cuisinart CBK-110</div>
+<div class="p-price">$129.99</div>
+<a href="https://amzn.to/3PLACEHOLDER17" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Hamilton Beach Bread Maker" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Hamilton Beach Bread Maker</div>
+<div class="p-price">$79.99</div>
+<a href="https://amzn.to/3PLACEHOLDER18" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div></div></div>
+
+  <div class="card content-section">
+    <h2>Related Tools</h2>
+    <p>Try the <a href="microwave-converter.html">Microwave Converter</a> to soften butter for baking, or the <a href="egg-boiling-calculator.html">Egg Boiling Calculator</a> for breakfast sandwiches.</p>
+  </div>
+</div>
+
+<footer>
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div>
+      <h4>KitchenCalc</h4>
+      <p style="font-size:0.9rem;color:#bdc3c7;line-height:1.5;">Free kitchen appliance calculators to help you cook with confidence. Convert times, temperatures, ratios, and more.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a href="air-fryer-converter.html">Air Fryer Converter</a>
+      <a href="rice-cooker-ratio.html">Rice Cooker Ratio</a>
+      <a href="sous-vide-calculator.html">Sous Vide Calculator</a>
+      <a href="instant-pot-converter.html">Instant Pot Converter</a>
+      <a href="slow-cooker-converter.html">Slow Cooker Converter</a>
+    </div>
+    <div>
+      <h4>More Tools</h4>
+      <a href="bread-machine-calculator.html">Bread Machine Calculator</a>
+      <a href="egg-boiling-calculator.html">Egg Boiling Calculator</a>
+      <a href="microwave-converter.html">Microwave Converter</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 KitchenCalc (webtools3.com). All rights reserved.</div>
+</div>
+</footer>
+<script>
+function calcBreadScale(){
+  const from = parseFloat(document.getElementById('bm-from').value);
+  const to = parseFloat(document.getElementById('bm-to').value);
+  const flour = parseFloat(document.getElementById('bm-flour').value);
+  const unit = document.getElementById('bm-unit').value;
+  if(isNaN(flour)||flour<=0){ alert('Please enter a valid flour amount.'); return; }
+
+  const ratio = to / from;
+  let f = flour * ratio;
+  // yeast boost for small loaves
+  let yeastBoost = 1.0;
+  if(to===1) yeastBoost = 1.15;
+  if(to===2) yeastBoost = 0.95;
+
+  const flourStr = unit==='g' ? Math.round(f)+' g' : (f/120).toFixed(2)+' cups';
+  const waterStr = unit==='g' ? Math.round(f*0.65)+' g' : (f*0.65/240).toFixed(2)+' cups';
+  const yeastG = Math.round(7 * ratio * yeastBoost);
+  const saltG = Math.round(6 * ratio);
+  const sugarG = Math.round(15 * ratio);
+  const fatG = Math.round(15 * ratio);
+
+  document.getElementById('bm-res-flour').textContent = flourStr;
+  document.getElementById('bm-res-water').textContent = waterStr;
+  document.getElementById('bm-res-yeast').textContent = yeastG + ' g (' + (yeastG/7).toFixed(1) + ' packets)';
+  document.getElementById('bm-res-salt').textContent = saltG + ' g (' + (saltG/5).toFixed(1) + ' tsp)';
+  document.getElementById('bm-res-sugar').textContent = sugarG + ' g (' + (sugarG/12).toFixed(1) + ' tbsp)';
+  document.getElementById('bm-res-fat').textContent = fatG + ' g (' + (fatG/14).toFixed(1) + ' tbsp butter)';
+  document.getElementById('bm-result-scale').classList.add('active');
+  document.getElementById('bm-result-scale').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function calcYeast(){
+  const amt = parseFloat(document.getElementById('bm-yeast-amount').value);
+  const from = document.getElementById('bm-yeast-from').value;
+  if(isNaN(amt)||amt<=0){ alert('Please enter a valid yeast amount.'); return; }
+
+  let active=0, instant=0, fresh=0;
+  if(from==='active'){ active=amt; instant=amt*0.75; fresh=amt*2; }
+  else if(from==='instant'){ active=amt*1.33; instant=amt; fresh=amt*2.67; }
+  else if(from==='fresh'){ active=amt*0.5; instant=amt*0.375; fresh=amt; }
+
+  document.getElementById('bm-y-active').textContent = active.toFixed(1) + ' g / ' + (active/7).toFixed(2) + ' packets';
+  document.getElementById('bm-y-instant').textContent = instant.toFixed(1) + ' g';
+  document.getElementById('bm-y-fresh').textContent = fresh.toFixed(1) + ' g';
+  document.getElementById('bm-result-yeast').classList.add('active');
+  document.getElementById('bm-result-yeast').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bread Machine Calculator",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Scale bread recipes to your bread machine size and convert between yeast types."
+}
+</script>
+</body>
+</html>

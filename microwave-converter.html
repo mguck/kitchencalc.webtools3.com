@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microwave Converter — Wattage Cooking Time Calculator</title>
+<meta name="description" content="Convert microwave cooking times between 700W, 800W, 900W, 1000W, 1100W, and 1200W ovens. Free calculator for reheating, defrosting, and cooking.">
+<meta name="keywords" content="microwave converter, microwave wattage calculator, 700w to 1000w conversion, microwave time calculator">
+<link rel="canonical" href="https://kitchencalc.webtools3.com/microwave-converter.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:title" content="Microwave Converter — Wattage Cooking Time Calculator">
+<meta property="og:description" content="Convert microwave cooking times between different wattages instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitchencalc.webtools3.com/microwave-converter.html">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<header>
+<div class="header-inner">
+  <a href="index.html" class="logo" style="color:#fff;text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width:32px;height:32px;">
+      <circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M30 55 Q30 35 50 35 Q70 35 70 55 L70 60 Q70 70 50 70 Q30 70 30 60 Z" fill="#e67e22"/>
+      <rect x="45" y="68" width="10" height="8" rx="2" fill="#e67e22"/>
+      <path d="M35 45 Q50 25 65 45" stroke="#e67e22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    KitchenCalc
+  </a>
+  <nav><a href="index.html">Home</a><a href="air-fryer-converter.html">Air Fryer</a><a href="rice-cooker-ratio.html">Rice Cooker</a><a href="sous-vide-calculator.html">Sous Vide</a><a href="instant-pot-converter.html">Instant Pot</a><a href="slow-cooker-converter.html">Slow Cooker</a><a href="bread-machine-calculator.html">Bread Machine</a><a href="egg-boiling-calculator.html">Egg Boiling</a><a href="microwave-converter.html" style="color:#fff;text-decoration:underline;font-weight:700;">Microwave</a></nav>
+</div>
+</header>
+<section class="hero" style="padding:30px 20px;">
+  <h1>Microwave Converter</h1>
+  <p>Convert any microwave recipe to your oven's wattage. From 700W dorm microwaves to 1200W family models.</p>
+</section>
+
+<div class="container">
+<div class="breadcrumb"><a href="index.html">Home</a> › <span>Microwave Converter</span></div>
+
+  <div class="card">
+    <h2>📡 Convert Microwave Time</h2>
+    <div class="row">
+      <div class="form-group">
+        <label for="mw-from">Original Wattage</label>
+        <select id="mw-from">
+          <option value="700">700W</option>
+          <option value="800">800W</option>
+          <option value="900">900W</option>
+          <option value="1000" selected>1000W</option>
+          <option value="1100">1100W</option>
+          <option value="1200">1200W</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="mw-to">Your Microwave Wattage</label>
+        <select id="mw-to">
+          <option value="700" selected>700W</option>
+          <option value="800">800W</option>
+          <option value="900">900W</option>
+          <option value="1000">1000W</option>
+          <option value="1100">1100W</option>
+          <option value="1200">1200W</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label for="mw-time">Original Time (seconds)</label>
+        <input type="number" id="mw-time" placeholder="e.g. 120" value="120">
+      </div>
+      <div class="form-group">
+        <label for="mw-task">Task Type</label>
+        <select id="mw-task">
+          <option value="cook" selected>Cooking / Reheating</option>
+          <option value="defrost">Defrosting</option>
+          <option value="melt">Melting Butter / Chocolate</option>
+          <option value="pop">Popcorn</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcMW()">Calculate New Time</button>
+
+    <div id="mw-result" class="result-box">
+      <h4>✅ Adjusted Microwave Time</h4>
+      <div class="result-item"><span>New Time</span><span class="result-value" id="mw-res-time">—</span></div>
+      <div class="result-item"><span>Power Level</span><span class="result-value" id="mw-res-power">—</span></div>
+      <div class="result-item"><span>Stir / Rotate</span><span class="result-value" id="mw-res-stir">—</span></div>
+      <p style="margin-top:10px;font-size:0.85rem;color:#7f8c8d;">Lower wattage microwaves need more time but cook more evenly. High-wattage ovens can create hot spots; stirring halfway is essential.</p>
+    </div>
+  </div>
+
+  <div class="card content-section">
+    <h2>How to Use This Microwave Converter</h2>
+    <p>Microwave cooking is all about <strong>energy delivered over time</strong>. A 1000W microwave delivers twice the energy per second as a 500W model. The conversion formula is simple: multiply the original time by the ratio of wattages.</p>
+    <h3>The Formula</h3>
+    <p><code>New Time = Original Time × (Original Wattage ÷ Your Wattage)</code></p>
+    <p>For example, a 1000W recipe that calls for 2 minutes (120 seconds) becomes <strong>171 seconds (2 min 51 sec)</strong> on a 700W microwave.</p>
+    <h3>Pro Tips</h3>
+    <ul>
+      <li><strong>Stir halfway.</strong> All microwaves have hot spots. Stirring redistributes heat and prevents cold centers.</li>
+      <li><strong>Use a lid or cover.</strong> Trapping steam speeds cooking and prevents splatter. Leave a small vent gap.</li>
+      <li><strong>Let it rest.</strong> Food continues cooking from residual heat for 1–2 minutes after the microwave stops.</li>
+      <li><strong>Defrosting:</strong> Use 30–50% power and flip or break apart food every 2 minutes.</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Can I just double the time if I halve the wattage?</div>
+      <div class="faq-a">Yes, roughly. 700W vs 1400W is approximately double the time. But for very long cooks, the linear relationship breaks down because food loses moisture. Check early.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why does my microwave burn the edges but leave the center cold?</div>
+      <div class="faq-a">This is caused by uneven microwave distribution (standing waves). Use a turntable, stir halfway, and arrange food in a ring shape with a hole in the center.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is a higher wattage microwave always better?</div>
+      <div class="faq-a">Not necessarily. Higher wattage cooks faster but is less forgiving. 1000W is the sweet spot for most households.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I convert microwave times to oven times?</div>
+      <div class="faq-a">Not directly — they use completely different heating methods. For oven conversion, use our <a href="air-fryer-converter.html">Air Fryer Converter</a> as a rough proxy.</div>
+    </div>
+  </div>
+
+  <div class="affiliate-box">
+    <h4>🛒 Recommended Microwaves</h4>
+    <p style="font-size:0.85rem;color:#7f8c8d;margin-bottom:10px;">As an Amazon Associate, we earn from qualifying purchases.</p>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="p-title">Toshiba EM131A5C</div>
+        <div class="p-price">$129.99</div>
+        <a href="https://amzn.to/3PLACEHOLDER22" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+      </div>
+      <div class="product-card">
+        <div class="p-title">Panasonic NN-SN966S</div>
+        <div class="p-price">$219.99</div>
+        <a href="https://amzn.to/3PLACEHOLDER23" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+      </div>
+      <div class="product-card">
+        <div class="p-title">BLACK+DECKER 1000W</div>
+        <div class="p-price">$89.99</div>
+        <a href="https://amzn.to/3PLACEHOLDER24" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card content-section">
+    <h2>Related Tools</h2>
+    <p>Try the <a href="air-fryer-converter.html">Air Fryer Converter</a> for crispy reheating, or the <a href="instant-pot-converter.html">Instant Pot Converter</a> for one-pot meals.</p>
+  </div>
+</div>
+
+<footer>
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div>
+      <h4>KitchenCalc</h4>
+      <p style="font-size:0.9rem;color:#bdc3c7;line-height:1.5;">Free kitchen appliance calculators to help you cook with confidence.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a href="air-fryer-converter.html">Air Fryer Converter</a>
+      <a href="rice-cooker-ratio.html">Rice Cooker Ratio</a>
+      <a href="sous-vide-calculator.html">Sous Vide Calculator</a>
+      <a href="instant-pot-converter.html">Instant Pot Converter</a>
+      <a href="slow-cooker-converter.html">Slow Cooker Converter</a>
+    </div>
+    <div>
+      <h4>More Tools</h4>
+      <a href="bread-machine-calculator.html">Bread Machine Calculator</a>
+      <a href="egg-boiling-calculator.html">Egg Boiling Calculator</a>
+      <a href="microwave-converter.html">Microwave Converter</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 KitchenCalc (webtools3.com). All rights reserved.</div>
+</div>
+</footer>
+
+<script>
+function calcMW(){
+  const from = parseFloat(document.getElementById('mw-from').value);
+  const to = parseFloat(document.getElementById('mw-to').value);
+  const time = parseFloat(document.getElementById('mw-time').value);
+  const task = document.getElementById('mw-task').value;
+  if(isNaN(time)||time<=0){ alert('Please enter a valid time in seconds.'); return; }
+  let newTime = Math.round(time * (from / to));
+  if(newTime < 5) newTime = 5;
+  let power = "100% (High)";
+  let stir = "Stir halfway";
+  if(task==='defrost'){ power = "30–50% power"; stir = "Flip / break apart every 2 min"; }
+  if(task==='melt'){ power = "50% power"; stir = "Stir every 30 seconds"; }
+  if(task==='pop'){ power = "100% (High)"; stir = "Listen for 2-sec between pops"; }
+  const m = Math.floor(newTime/60);
+  const s = newTime % 60;
+  document.getElementById('mw-res-time').textContent = (m>0?m+' min ':'') + s + ' sec';
+  document.getElementById('mw-res-power').textContent = power;
+  document.getElementById('mw-res-stir').textContent = stir;
+  document.getElementById('mw-result').classList.add('active');
+  document.getElementById('mw-result').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Microwave Converter",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Convert microwave cooking times between different wattages and tasks."
+}
+</script>
+</body>
+</html>

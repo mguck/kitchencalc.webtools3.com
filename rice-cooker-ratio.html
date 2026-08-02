@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rice Cooker Ratio Calculator — Perfect Water-to-Rice for Every Grain</title>
+<meta name="description" content="Get the exact water-to-rice ratio for white, brown, jasmine, basmati, sushi, wild, and sticky rice. Free calculator with cup and gram measurements.">
+<meta name="keywords" content="rice cooker ratio, water to rice ratio, how much water for rice, rice cooker calculator">
+<link rel="canonical" href="https://kitchencalc.webtools3.com/rice-cooker-ratio.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:title" content="Rice Cooker Ratio Calculator — Perfect Water-to-Rice for Every Grain">
+<meta property="og:description" content="Get the exact water-to-rice ratio for white, brown, jasmine, basmati, sushi, wild, and sticky rice. Free calculator with cup and gram measurements.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitchencalc.webtools3.com/rice-cooker-ratio.html">
+<meta property="og:image" content="https://kitchencalc.webtools3.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<header>
+<div class="header-inner">
+  <a href="index.html" class="logo" style="color:#fff;text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width:32px;height:32px;">
+      <circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M30 55 Q30 35 50 35 Q70 35 70 55 L70 60 Q70 70 50 70 Q30 70 30 60 Z" fill="#e67e22"/>
+      <rect x="45" y="68" width="10" height="8" rx="2" fill="#e67e22"/>
+      <path d="M35 45 Q50 25 65 45" stroke="#e67e22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    KitchenCalc
+  </a>
+  <nav><a href="index.html">Home</a><a href="air-fryer-converter.html">Air Fryer</a><a href="rice-cooker-ratio.html" style="color:#fff;text-decoration:underline;font-weight:700;">Rice Cooker</a><a href="sous-vide-calculator.html">Sous Vide</a><a href="instant-pot-converter.html">Instant Pot</a><a href="slow-cooker-converter.html">Slow Cooker</a><a href="bread-machine-calculator.html">Bread Machine</a><a href="egg-boiling-calculator.html">Egg Boiling</a><a href="microwave-converter.html">Microwave</a></nav>
+</div>
+</header>
+<section class="hero" style="padding:30px 20px;">
+  <h1>Rice Cooker Ratio Calculator</h1>
+  <p>Never guess water amounts again. Precise ratios for every rice type, measured in cups or grams.</p>
+</section>
+
+<div class="container">
+<div class="breadcrumb"><a href="index.html">Home</a> › <span>Rice Cooker Ratio</span></div>
+
+  <div class="card">
+    <h2>🍚 Calculate Water for Your Rice</h2>
+    <div class="row">
+      <div class="form-group">
+        <label for="rc-type">Rice Type</label>
+        <select id="rc-type">
+          <option value="white" selected>White Rice (long grain)</option>
+          <option value="brown">Brown Rice</option>
+          <option value="jasmine">Jasmine Rice</option>
+          <option value="basmati">Basmati Rice</option>
+          <option value="sushi">Sushi / Short Grain</option>
+          <option value="wild">Wild Rice</option>
+          <option value="sticky">Sticky / Glutinous Rice</option>
+          <option value=" Arborio">Arborio (Risotto)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="rc-amount">Rice Amount</label>
+        <input type="number" id="rc-amount" placeholder="e.g. 2" value="2">
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label for="rc-unit">Unit</label>
+        <select id="rc-unit">
+          <option value="cup" selected>Rice Cooker Cups (180ml)</option>
+          <option value="us">US Cups (240ml)</option>
+          <option value="g">Grams (g)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="rc-method">Cooking Method</label>
+        <select id="rc-method">
+          <option value="electric" selected>Electric Rice Cooker</option>
+          <option value="stovetop">Stovetop Pot</option>
+          <option value="microwave">Microwave</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcRice()">Calculate Water</button>
+
+    <div id="rc-result" class="result-box">
+      <h4>✅ Water Needed</h4>
+      <div class="result-item"><span>Water (by volume)</span><span class="result-value" id="rc-res-vol">—</span></div>
+      <div class="result-item"><span>Water (ml)</span><span class="result-value" id="rc-res-ml">—</span></div>
+      <div class="result-item"><span>Total Yield (approx)</span><span class="result-value" id="rc-res-yield">—</span></div>
+      <div class="result-item"><span>Soaking</span><span class="result-value" id="rc-res-soak">—</span></div>
+      <p style="margin-top:10px;font-size:0.85rem;color:#7f8c8d;">Ratios are based on dry rice weight. Rinse rice before cooking unless packaging says otherwise. Brown rice and wild rice benefit from soaking.</p>
+    </div>
+  </div>
+
+  <div class="card content-section">
+    <h2>How to Use This Rice Ratio Calculator</h2>
+    <p>Different rice varieties absorb water at different rates. Long-grain white rice is relatively low-absorption, while brown rice has a tough bran layer that needs much more water and time to soften. This calculator accounts for those differences and gives you measurements in the unit system you actually use.</p>
+    <h3>Understanding Rice Cooker Cups vs US Cups</h3>
+    <p>Most electric rice cookers (Zojirushi, Tiger, Panasonic, Aroma) ship with a <strong>180ml "rice cup"</strong> that is smaller than a standard US 240ml cup. If you use a US measuring cup to scoop rice, you need less water relative to the rice volume because the rice volume is larger. This calculator handles both.</p>
+    <h3>Step-by-Step for Perfect Rice</h3>
+    <ul>
+      <li><strong>Measure dry rice</strong> using the calculator’s selected unit.</li>
+      <li><strong>Rinse until water runs mostly clear</strong> — this removes excess surface starch and prevents gumminess. Do not rinse enriched rice if you want to keep the added nutrients.</li>
+      <li><strong>Add the calculated water</strong> to the pot. For electric cookers, use the inner pot markings as a cross-check.</li>
+      <li><strong>Let brown and wild rice soak</strong> for 30 minutes before starting the cooker. This improves texture and reduces cooking time.</li>
+      <li><strong>Rest after cooking</strong> — let the rice sit on "Keep Warm" for 10 minutes, then fluff with a paddle.</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Rice Type Reference Table</h2>
+    <p>These are the baseline ratios used by the calculator. Adjustments are applied automatically for your cooking method.</p>
+    <ul>
+      <li><strong>White Rice (long grain):</strong> 1 part rice to 1.5 parts water</li>
+      <li><strong>Jasmine Rice:</strong> 1 part rice to 1.25 parts water (slightly less than white)</li>
+      <li><strong>Basmati Rice:</strong> 1 part rice to 1.5 parts water; soak 20 min for fluffier grains</li>
+      <li><strong>Sushi / Short Grain:</strong> 1 part rice to 1.2 parts water; rinse very thoroughly</li>
+      <li><strong>Brown Rice:</strong> 1 part rice to 2.0–2.25 parts water; longer cook cycle</li>
+      <li><strong>Wild Rice:</strong> 1 part rice to 3.0 parts water; cooks like pasta or use pilaf method</li>
+      <li><strong>Sticky / Glutinous Rice:</strong> 1 part rice to 1.1 parts water; soak 4+ hours for traditional steaming</li>
+      <li><strong>Arborio:</strong> 1 part rice to 2.5–3.0 parts liquid (stock); stirred constantly for risotto</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Why is my rice mushy?</div>
+      <div class="faq-a">You likely used too much water or did not rinse off excess starch. Next time, reduce water by 10% and rinse the rice until the water is mostly clear.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I use broth instead of water?</div>
+      <div class="faq-a">Yes. Use the same volume. Broth adds salt and flavor, so reduce any additional salt in your recipe by half.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do I need to soak rice before cooking?</div>
+      <div class="faq-a">Soaking is optional for white rice, recommended for brown and basmati (20–30 min), and essential for traditional sticky rice (4+ hours).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How much cooked rice does 1 cup dry make?</div>
+      <div class="faq-a">Generally, 1 cup of dry white rice yields about 3 cups of cooked rice. Brown rice yields slightly less volume because it is denser.</div>
+    </div>
+  </div>
+
+  <div class="affiliate-box">
+<h4>🛒 Recommended Rice Cookers</h4>
+<p style="font-size:0.85rem;color:#7f8c8d;margin-bottom:10px;">As an Amazon Associate, we earn from qualifying purchases. These are top-rated picks used by home cooks.</p>
+<div class="product-grid"><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Zojirushi Neuro Fuzzy" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Zojirushi Neuro Fuzzy</div>
+<div class="p-price">$179.99</div>
+<a href="https://amzn.to/3PLACEHOLDER4" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Aroma Housewares 8-Cup" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Aroma Housewares 8-Cup</div>
+<div class="p-price">$29.99</div>
+<a href="https://amzn.to/3PLACEHOLDER5" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Tiger JBV-A10U" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Tiger JBV-A10U</div>
+<div class="p-price">$139.99</div>
+<a href="https://amzn.to/3PLACEHOLDER6" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div></div></div>
+
+  <div class="card content-section">
+    <h2>Related Tools</h2>
+    <p>Check out the <a href="microwave-converter.html">Microwave Converter</a> if you reheat rice, or the <a href="slow-cooker-converter.html">Slow Cooker Converter</a> for one-pot rice dishes.</p>
+  </div>
+</div>
+
+<footer>
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div>
+      <h4>KitchenCalc</h4>
+      <p style="font-size:0.9rem;color:#bdc3c7;line-height:1.5;">Free kitchen appliance calculators to help you cook with confidence. Convert times, temperatures, ratios, and more.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a href="air-fryer-converter.html">Air Fryer Converter</a>
+      <a href="rice-cooker-ratio.html">Rice Cooker Ratio</a>
+      <a href="sous-vide-calculator.html">Sous Vide Calculator</a>
+      <a href="instant-pot-converter.html">Instant Pot Converter</a>
+      <a href="slow-cooker-converter.html">Slow Cooker Converter</a>
+    </div>
+    <div>
+      <h4>More Tools</h4>
+      <a href="bread-machine-calculator.html">Bread Machine Calculator</a>
+      <a href="egg-boiling-calculator.html">Egg Boiling Calculator</a>
+      <a href="microwave-converter.html">Microwave Converter</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 KitchenCalc (webtools3.com). All rights reserved.</div>
+</div>
+</footer>
+<script>
+const riceData = {
+  white:  {ratio:1.5, soak:'Not required', yield:3.0},
+  brown:  {ratio:2.125, soak:'Soak 30 min recommended', yield:2.8},
+  jasmine:{ratio:1.25, soak:'Not required', yield:3.0},
+  basmati:{ratio:1.5, soak:'Soak 20 min for fluffy grains', yield:3.2},
+  sushi:  {ratio:1.2, soak:'Rinse thoroughly; soak 15 min optional', yield:2.6},
+  wild:   {ratio:3.0, soak:'Soak 30 min recommended', yield:3.5},
+  sticky: {ratio:1.1, soak:'Soak 4+ hours for steaming', yield:2.4},
+  Arborio:{ratio:2.75, soak:'Do not soak; add hot stock gradually', yield:3.0}
+};
+function calcRice(){
+  const type = document.getElementById('rc-type').value;
+  const amount = parseFloat(document.getElementById('rc-amount').value);
+  const unit = document.getElementById('rc-unit').value;
+  const method = document.getElementById('rc-method').value;
+  if(isNaN(amount)||amount<=0){ alert('Please enter a valid rice amount.'); return; }
+
+  const d = riceData[type] || riceData.white;
+  let ratio = d.ratio;
+  if(method==='stovetop') ratio += 0.25; // stovetop evaporation
+  if(method==='microwave') ratio += 0.15;
+
+  let riceVolMl = 0; // volume of dry rice in ml
+  if(unit==='cup') riceVolMl = amount * 180;
+  else if(unit==='us') riceVolMl = amount * 240;
+  else if(unit==='g') riceVolMl = amount * 1.25; // rough density ~0.8g/ml inverse
+
+  const waterMl = Math.round(riceVolMl * ratio);
+  const waterCups = (waterMl/240).toFixed(2);
+  const yieldCups = Math.round(amount * (unit==='g'? (d.yield/180*150) : d.yield)); // rough
+
+  document.getElementById('rc-res-vol').textContent = waterCups + ' US cups';
+  document.getElementById('rc-res-ml').textContent = waterMl + ' ml';
+  document.getElementById('rc-res-yield').textContent = '~' + Math.round(amount*d.yield) + ' cups cooked';
+  document.getElementById('rc-res-soak').textContent = d.soak;
+  document.getElementById('rc-result').classList.add('active');
+  document.getElementById('rc-result').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rice Cooker Ratio Calculator",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Calculate exact water-to-rice ratios for every rice variety and cooking method."
+}
+</script>
+</body>
+</html>

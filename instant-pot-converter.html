@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instant Pot Converter — Stovetop & Oven to Pressure Cooker Times</title>
+<meta name="description" content="Convert traditional cooking times to Instant Pot pressure cooking. Covers meats, beans, grains, vegetables, soups, and frozen foods. High & Low pressure settings.">
+<meta name="keywords" content="instant pot conversion, instant pot calculator, pressure cooker time chart, oven to instant pot">
+<link rel="canonical" href="https://kitchencalc.webtools3.com/instant-pot-converter.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:title" content="Instant Pot Converter — Stovetop & Oven to Pressure Cooker Times">
+<meta property="og:description" content="Convert traditional cooking times to Instant Pot pressure cooking. Covers meats, beans, grains, vegetables, soups, and frozen foods. High & Low pressure settings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kitchencalc.webtools3.com/instant-pot-converter.html">
+<meta property="og:image" content="https://kitchencalc.webtools3.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+<header>
+<div class="header-inner">
+  <a href="index.html" class="logo" style="color:#fff;text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width:32px;height:32px;">
+      <circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M30 55 Q30 35 50 35 Q70 35 70 55 L70 60 Q70 70 50 70 Q30 70 30 60 Z" fill="#e67e22"/>
+      <rect x="45" y="68" width="10" height="8" rx="2" fill="#e67e22"/>
+      <path d="M35 45 Q50 25 65 45" stroke="#e67e22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    KitchenCalc
+  </a>
+  <nav><a href="index.html">Home</a><a href="air-fryer-converter.html">Air Fryer</a><a href="rice-cooker-ratio.html">Rice Cooker</a><a href="sous-vide-calculator.html">Sous Vide</a><a href="instant-pot-converter.html" style="color:#fff;text-decoration:underline;font-weight:700;">Instant Pot</a><a href="slow-cooker-converter.html">Slow Cooker</a><a href="bread-machine-calculator.html">Bread Machine</a><a href="egg-boiling-calculator.html">Egg Boiling</a><a href="microwave-converter.html">Microwave</a></nav>
+</div>
+</header>
+<section class="hero" style="padding:30px 20px;">
+  <h1>Instant Pot Converter</h1>
+  <p>Turn any oven or stovetop recipe into an Instant Pot pressure cooking time. High pressure and Low pressure supported.</p>
+</section>
+
+<div class="container">
+<div class="breadcrumb"><a href="index.html">Home</a> › <span>Instant Pot Converter</span></div>
+
+  <div class="card">
+    <h2>⚡ Convert to Instant Pot</h2>
+    <div class="row">
+      <div class="form-group">
+        <label for="ip-food">Food / Ingredient</label>
+        <select id="ip-food">
+          <option value="beef-roast" selected>Beef Roast (chuck, brisket)</option>
+          <option value="beef-stew">Beef Stew Meat (cubes)</option>
+          <option value="pork-roast">Pork Roast (shoulder, butt)</option>
+          <option value="pork-chop">Pork Chops / Ribs</option>
+          <option value="chicken-whole">Whole Chicken</option>
+          <option value="chicken-breast">Chicken Breast (boneless)</option>
+          <option value="chicken-thigh">Chicken Thighs (bone-in)</option>
+          <option value="beans-dry">Dry Beans (soaked)</option>
+          <option value="beans-no">Dry Beans (unsoaked)</option>
+          <option value="lentils">Lentils</option>
+          <option value="rice-white">White Rice</option>
+          <option value="rice-brown">Brown Rice</option>
+          <option value="quinoa">Quinoa</option>
+          <option value="potatoes">Potatoes (whole / cubed)</option>
+          <option value="veg-soft">Soft Vegetables (zucchini, spinach)</option>
+          <option value="veg-hard">Hard Vegetables (carrots, beets)</option>
+          <option value="soup">Soup / Broth</option>
+          <option value="pasta">Pasta (penne, macaroni)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="ip-amount">Amount / Weight (lbs or cups, optional)</label>
+        <input type="number" id="ip-amount" step="0.5" placeholder="e.g. 3" value="3">
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label for="ip-pressure">Pressure Level</label>
+        <select id="ip-pressure">
+          <option value="high" selected>High Pressure</option>
+          <option value="low">Low Pressure</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="ip-frozen">Starting Temperature</label>
+        <select id="ip-frozen">
+          <option value="fridge" selected>Refrigerated</option>
+          <option value="frozen">Frozen</option>
+          <option value="room">Room Temperature</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="calcIP()">Calculate Instant Pot Time</button>
+
+    <div id="ip-result" class="result-box">
+      <h4>✅ Instant Pot Settings</h4>
+      <div class="result-item"><span>Pressure Cook Time</span><span class="result-value" id="ip-res-time">—</span></div>
+      <div class="result-item"><span>Pressure Level</span><span class="result-value" id="ip-res-pressure">—</span></div>
+      <div class="result-item"><span>Natural Release (NR)</span><span class="result-value" id="ip-res-nr">—</span></div>
+      <div class="result-item"><span>Liquid Required</span><span class="result-value" id="ip-res-liquid">—</span></div>
+      <div class="result-item"><span>Total Estimated Time</span><span class="result-value" id="ip-res-total">—</span></div>
+      <p style="margin-top:10px;font-size:0.85rem;color:#7f8c8d;">Always use at least 1 cup of thin liquid (water, broth) to pressurize. Never fill past the MAX line. For frozen dense meats, add 5–10 min.</p>
+    </div>
+  </div>
+
+  <div class="card content-section">
+    <h2>How to Use This Instant Pot Converter</h2>
+    <p>The Instant Pot (and electric pressure cookers in general) cook food faster by raising the boiling point of water under pressure. <strong>High pressure</strong> is used for almost all savory foods. <strong>Low pressure</strong> is reserved for delicate items like eggs, some fish, and certain desserts.</p>
+    <h3>Key Rules for Converting Recipes</h3>
+    <ul>
+      <li><strong>Meats:</strong> Pressure cook time is roughly 1/3 to 1/4 of slow-cooker or braising time. A 3-hour oven braise becomes 35–45 minutes under high pressure.</li>
+      <li><strong>Beans:</strong> Soaked beans cook in 8–12 minutes; unsoaked beans need 25–35 minutes. Always add oil to reduce foaming.</li>
+      <li><strong>Grains:</strong> Rice and quinoa cook faster than on the stovetop because there is no evaporation. Use a 1:1 water-to-rice ratio for white rice.</li>
+      <li><strong>Vegetables:</strong> Soft vegetables (zucchini, spinach) need 0–1 minute; hard vegetables (beets, whole potatoes) need 10–15 minutes.</li>
+      <li><strong>Frozen foods:</strong> The pot takes longer to come to pressure, but the cook time itself usually stays the same. Add 3–5 minutes for very thick frozen blocks.</li>
+    </ul>
+    <h3>Natural Release vs. Quick Release</h3>
+    <p><strong>Natural Release (NR)</strong> means letting the pressure drop on its own after cooking ends. This takes 10–20 minutes and is essential for large cuts of meat (prevents toughness) and foods that foam (beans, grains). <strong>Quick Release (QR)</strong> means manually venting steam immediately. Use QR for vegetables, pasta, and seafood to prevent overcooking.</p>
+  </div>
+
+  <div class="card content-section">
+    <h2>Instant Pot Time Chart (High Pressure)</h2>
+    <ul>
+      <li><strong>Beef Chuck Roast (3 lbs):</strong> 45–50 min + 15 min NR</li>
+      <li><strong>Beef Stew Cubes (1-inch):</strong> 20 min + 10 min NR</li>
+      <li><strong>Pork Shoulder (3–4 lbs):</strong> 55–60 min + 15 min NR</li>
+      <li><strong>Pork Ribs (baby back):</strong> 23–25 min + 10 min NR</li>
+      <li><strong>Whole Chicken (4 lbs):</strong> 24 min + 10 min NR</li>
+      <li><strong>Chicken Breast (boneless, 1 lb):</strong> 8–10 min + 5 min NR</li>
+      <li><strong>Chicken Thighs (bone-in):</strong> 12–14 min + 5 min NR</li>
+      <li><strong>Dry Beans (soaked):</strong> 10–12 min + 15 min NR</li>
+      <li><strong>Dry Beans (unsoaked):</strong> 28–35 min + 15 min NR</li>
+      <li><strong>Lentils (brown/green):</strong> 9–10 min + 10 min NR</li>
+      <li><strong>White Rice (long grain):</strong> 4 min + 10 min NR</li>
+      <li><strong>Brown Rice:</strong> 22–24 min + 10 min NR</li>
+      <li><strong>Quinoa:</strong> 1 min + 10 min NR</li>
+      <li><strong>Whole Potatoes (medium):</strong> 12–14 min + quick release</li>
+      <li><strong>Carrots (1-inch chunks):</strong> 3–4 min + quick release</li>
+      <li><strong>Pasta (penne):</strong> 4–5 min + quick release</li>
+    </ul>
+  </div>
+
+  <div class="card content-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">Why does my Instant Pot say "Burn"?</div>
+      <div class="faq-a">The bottom sensor detected dry heat. Add more thin liquid, deglaze the pot thoroughly after sautéing, and avoid thick tomato or cream sauces on the bottom until after pressure cooking.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I cook frozen meat in the Instant Pot?</div>
+      <div class="faq-a">Yes. Add 3–5 minutes to the pressure cook time. The pot will take longer to reach pressure, but the food cooks safely because it thaws during the preheat phase.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How much liquid do I need?</div>
+      <div class="faq-a">At least 1 cup (250ml) of thin liquid is required to generate steam and pressurize. This can be water, broth, or a thin sauce. Oils and thick sauces do not count.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I stack food in the Instant Pot?</div>
+      <div class="faq-a">Yes, using a trivet or steamer basket. Ensure steam can circulate. Stacked meats may need a few extra minutes. Do not exceed the MAX fill line (usually 2/3 full for solids).</div>
+    </div>
+  </div>
+
+  <div class="affiliate-box">
+<h4>🛒 Recommended Instant Pots & Accessories</h4>
+<p style="font-size:0.85rem;color:#7f8c8d;margin-bottom:10px;">As an Amazon Associate, we earn from qualifying purchases. These are top-rated picks used by home cooks.</p>
+<div class="product-grid"><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Instant Pot Duo 7-in-1" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Instant Pot Duo 7-in-1</div>
+<div class="p-price">$99.99</div>
+<a href="https://amzn.to/3PLACEHOLDER10" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Instant Pot Duo Crisp" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Instant Pot Duo Crisp</div>
+<div class="p-price">$149.99</div>
+<a href="https://amzn.to/3PLACEHOLDER11" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div><div class="product-card">
+<img src="https://m.media-amazon.com/images/I/61+placeholder.jpg" alt="Silicone Sealing Rings (3pk)" loading="lazy" onerror="this.style.display='none'">
+<div class="p-title">Silicone Sealing Rings (3pk)</div>
+<div class="p-price">$12.99</div>
+<a href="https://amzn.to/3PLACEHOLDER12" target="_blank" rel="nofollow sponsored" class="btn" style="padding:6px 12px;font-size:0.8rem;">View on Amazon</a>
+</div></div></div>
+
+  <div class="card content-section">
+    <h2>Related Tools</h2>
+    <p>Pair this with our <a href="slow-cooker-converter.html">Slow Cooker Converter</a> if you want to convert the same recipe to a Crock-Pot, or the <a href="rice-cooker-ratio.html">Rice Cooker Ratio</a> for perfect Instant Pot rice.</p>
+  </div>
+</div>
+
+<footer>
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div>
+      <h4>KitchenCalc</h4>
+      <p style="font-size:0.9rem;color:#bdc3c7;line-height:1.5;">Free kitchen appliance calculators to help you cook with confidence. Convert times, temperatures, ratios, and more.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a href="air-fryer-converter.html">Air Fryer Converter</a>
+      <a href="rice-cooker-ratio.html">Rice Cooker Ratio</a>
+      <a href="sous-vide-calculator.html">Sous Vide Calculator</a>
+      <a href="instant-pot-converter.html">Instant Pot Converter</a>
+      <a href="slow-cooker-converter.html">Slow Cooker Converter</a>
+    </div>
+    <div>
+      <h4>More Tools</h4>
+      <a href="bread-machine-calculator.html">Bread Machine Calculator</a>
+      <a href="egg-boiling-calculator.html">Egg Boiling Calculator</a>
+      <a href="microwave-converter.html">Microwave Converter</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 KitchenCalc (webtools3.com). All rights reserved.</div>
+</div>
+</footer>
+<script>
+const ipData = {
+  "beef-roast": {base:45, nr:15, liquid:"1.5 cups broth", note:"Dense cut, needs NR"},
+  "beef-stew": {base:20, nr:10, liquid:"1 cup broth", note:"Cube size matters"},
+  "pork-roast": {base:55, nr:15, liquid:"1 cup broth", note:"Very forgiving"},
+  "pork-chop": {base:12, nr:5, liquid:"1 cup broth", note:"Quick release OK"},
+  "chicken-whole": {base:24, nr:10, liquid:"1 cup water + lemon", note:"Stuff cavity lightly"},
+  "chicken-breast": {base:9, nr:5, liquid:"1 cup broth", note:"Do not overcook"},
+  "chicken-thigh": {base:13, nr:5, liquid:"1 cup broth", note:"Bone-in adds flavor"},
+  "beans-dry": {base:11, nr:15, liquid:"Cover by 2 inches", note:"Add 1 tbsp oil"},
+  "beans-no": {base:32, nr:15, liquid:"Cover by 2 inches", note:"Add 1 tbsp oil"},
+  "lentils": {base:9, nr:10, liquid:"2.5 cups water per cup", note:"No need to soak"},
+  "rice-white": {base:4, nr:10, liquid:"1:1 water ratio", note:"Rinse for fluffier rice"},
+  "rice-brown": {base:23, nr:10, liquid:"1:1.25 water ratio", note:"Longer grain = longer time"},
+  "quinoa": {base:1, nr:10, liquid:"1:1 water ratio", note:"1 minute is correct"},
+  "potatoes": {base:13, nr:0, liquid:"1 cup water", note:"Quick release preferred"},
+  "veg-soft": {base:1, nr:0, liquid:"0.5 cup water", note:"0 min = pressure + immediate release"},
+  "veg-hard": {base:12, nr:0, liquid:"1 cup water", note:"Quick release"},
+  "soup": {base:10, nr:10, liquid:"Fill to 2/3 max", note:"Natural release prevents splatter"},
+  "pasta": {base:5, nr:0, liquid:"Cover pasta + 0.5 inch", note:"Quick release; stir after"}
+};
+function calcIP(){
+  const food = document.getElementById('ip-food').value;
+  const amount = parseFloat(document.getElementById('ip-amount').value)||1;
+  const pressure = document.getElementById('ip-pressure').value;
+  const frozen = document.getElementById('ip-frozen').value;
+  const d = ipData[food] || ipData["beef-roast"];
+
+  let minutes = d.base;
+  // Scale slightly by amount for large roasts
+  if(amount > 4 && (food.includes('roast')||food.includes('whole'))) minutes += Math.round((amount-4)*3);
+  if(pressure==='low') minutes = Math.round(minutes * 1.8);
+  if(frozen==='frozen') minutes += 5;
+  if(frozen==='room') minutes = Math.max(1, minutes - 2);
+
+  const nrText = d.nr > 0 ? d.nr + ' min Natural Release' : 'Quick Release';
+  const total = minutes + (pressure==='high'?10:15) + d.nr; // preheat + cook + release
+
+  document.getElementById('ip-res-time').textContent = minutes + ' minutes';
+  document.getElementById('ip-res-pressure').textContent = pressure==='high' ? 'High Pressure' : 'Low Pressure';
+  document.getElementById('ip-res-nr').textContent = nrText;
+  document.getElementById('ip-res-liquid').textContent = d.liquid;
+  document.getElementById('ip-res-total').textContent = '~' + total + ' minutes total';
+  document.getElementById('ip-result').classList.add('active');
+  document.getElementById('ip-result').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Instant Pot Converter",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Convert oven and stovetop cooking times to Instant Pot pressure cooking times with food-specific presets."
+}
+</script>
+</body>
+</html>
